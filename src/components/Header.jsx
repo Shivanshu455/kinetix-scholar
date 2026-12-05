@@ -11,8 +11,7 @@ export default function Header() {
     { name: 'Templates', path: '/academic-templates' },
     { name: 'Prompts', path: '/academic-prompt-vault' },
     { name: 'Publish', path: '/conferences-and-journals' },
-    { name: 'Research Lab', path: '/research-lab-pico-builder' },
-    { name: 'Guide', path: '/research-lifecycle-workflow' }
+    { name: 'Utilities', path: '/utilities' }
   ];
 
   return (

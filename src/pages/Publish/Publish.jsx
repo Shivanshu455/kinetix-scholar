@@ -1,5 +1,6 @@
 import React from 'react';
 import PageHeader from '../../components/ui/PageHeader.jsx';
+import EmailLink from '../../components/ui/EmailLink.jsx';
 import IeeeIndiaSection from './IeeeIndiaSection.jsx';
 import ConferencesSection from './ConferencesSection.jsx';
 import JournalsSection from './JournalsSection.jsx';
@@ -50,6 +51,10 @@ export default function Publish() {
         description="Established conferences and journals with links to their official sites. Check there for the current details, and ask your supervisor which venues suit your level and field. Many of these are hard to get into."
         tint="coral"
       >
+        <p className="text-xs text-[var(--color-ink-soft)]">
+          Spotted a wrong date or a missing conference?{' '}
+          <EmailLink subject="Kinetix Scholar: conference correction or suggestion">Email us</EmailLink>.
+        </p>
         <nav className="flex flex-wrap gap-2 pt-1" aria-label="Sections on this page">
           {JUMP_LINKS.map((link) => (
             <a

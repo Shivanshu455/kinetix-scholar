@@ -7,13 +7,13 @@ const getCategoryChipClass = (cat) => {
   if (/Literature|Systematic Review|PDF/i.test(c)) {
     return 'bg-[var(--color-blue-tint)] text-[var(--color-blue)]';
   }
-  if (/Writing|Thesis|Citation/i.test(c)) {
+  if (/Writing|Thesis|Citation|Qualitative/i.test(c)) {
     return 'bg-[var(--color-amber-tint)] text-[var(--color-amber-ink)]';
   }
-  if (/Data|Coding|Dataset/i.test(c)) {
+  if (/Data|Coding|Dataset|Open Science/i.test(c)) {
     return 'bg-[var(--color-teal-tint)] text-[var(--color-teal-ink)]';
   }
-  if (/Visualization|Journal/i.test(c)) {
+  if (/Visualization/i.test(c)) {
     return 'bg-[var(--color-coral-tint)] text-[var(--color-coral-ink)]';
   }
   return 'bg-[var(--color-blue-tint)] text-[var(--color-blue)]';

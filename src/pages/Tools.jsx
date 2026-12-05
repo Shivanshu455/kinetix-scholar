@@ -2,9 +2,11 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { CATEGORIES } from '../data/categories.js';
+import { CATEGORY_STARTERS } from '../data/starters.js';
 import { ALL_TOOLS } from '../data/tools.js';
 import ToolCard from '../components/ToolCard.jsx';
 import PageHeader from '../components/ui/PageHeader.jsx';
+import EmailLink from '../components/ui/EmailLink.jsx';
 
 const toSentenceCase = (str) => {
   if (!str) return '';
@@ -15,8 +17,14 @@ export default function Tools() {
   const { savedIds, toggleSave } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const validCategoryNames = useMemo(
+    () => new Set(CATEGORIES.map((c) => c.name)),
+    []
+  );
+
   const initialQuery = searchParams.get('q') || '';
-  const initialCategory = searchParams.get('category') || 'All Categories';
+  const rawCat = searchParams.get('category') || 'All Categories';
+  const initialCategory = validCategoryNames.has(rawCat) ? rawCat : 'All Categories';
   const initialPrice = searchParams.get('price') || 'All prices';
 
   const [searchQuery, setSearchQuery] = useState(initialQuery);
@@ -27,13 +35,14 @@ export default function Tools() {
   // Sync state if URL query params change (reload, shared link, back/forward)
   useEffect(() => {
     const q = searchParams.get('q') || '';
-    const cat = searchParams.get('category') || 'All Categories';
+    const rawCategory = searchParams.get('category') || 'All Categories';
+    const cat = validCategoryNames.has(rawCategory) ? rawCategory : 'All Categories';
     const p = searchParams.get('price') || 'All prices';
     setSearchQuery(q);
     setSelectedCategory(cat);
     setSelectedPrice(p);
     setVisibleCount(30);
-  }, [searchParams]);
+  }, [searchParams, validCategoryNames]);
 
   const hasFilters = Boolean(
     (selectedCategory && selectedCategory !== 'All Categories') ||
@@ -73,14 +82,22 @@ export default function Tools() {
 
   // Category groups for default view (no search, no category filter, no price filter)
   const categoryGroups = useMemo(() => {
+    const toolsByName = new Map(ALL_TOOLS.map((t) => [t.name, t]));
     return CATEGORIES.filter((c) => c.name !== 'All Categories')
       .map((cat) => {
         const toolsInCat = ALL_TOOLS.filter((t) => t.category === cat.name).sort((a, b) =>
           a.name.localeCompare(b.name)
         );
+        const starters = (CATEGORY_STARTERS[cat.name] || [])
+          .map((s) => {
+            const match = toolsByName.get(s.name);
+            return match ? { name: s.name, reason: s.reason, url: match.url } : null;
+          })
+          .filter(Boolean);
         return {
           category: cat.name,
-          tools: toolsInCat
+          tools: toolsInCat,
+          starters
         };
       })
       .filter((group) => group.tools.length > 0);
@@ -190,6 +207,11 @@ export default function Tools() {
             </select>
           </div>
         </div>
+
+        <p className="text-xs text-[var(--color-ink-soft)]">
+          Found a broken link or a missing tool?{' '}
+          <EmailLink subject="Kinetix Scholar: tool correction or suggestion">Email us</EmailLink>.
+        </p>
       </div>
 
       {/* 5. Category Chips: Desktop wraps, Mobile scrolls with right fade */}
@@ -236,6 +258,33 @@ export default function Tools() {
                   ({group.tools.length})
                 </span>
               </h2>
+              {group.starters.length > 0 && (
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-[var(--color-ink-soft)]">
+                    Where to start
+                  </h3>
+                  <ul className="divide-y divide-[var(--color-line)] border-t border-b border-[var(--color-line)]">
+                    {group.starters.map((item) => (
+                      <li
+                        key={item.name}
+                        className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-0.5"
+                      >
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[44px] inline-flex items-center text-sm font-medium text-[var(--color-ink)] underline underline-offset-2 shrink-0"
+                        >
+                          {item.name}
+                        </a>
+                        <span className="text-sm text-[var(--color-ink-soft)] pb-2 sm:pb-0 break-words">
+                          {item.reason}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {group.tools.map((tool) => (
                   <ToolCard

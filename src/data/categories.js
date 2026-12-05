@@ -11,8 +11,9 @@ export const CATEGORIES = [
   { name: 'Data & Statistics', color: 'from-sky-500 to-blue-600', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
   { name: 'Coding & ML', color: 'from-teal-500 to-emerald-600', badge: 'bg-teal-500/15 text-teal-300 border-teal-500/30' },
   { name: 'Visualization & Diagrams', color: 'from-orange-500 to-red-500', badge: 'bg-orange-500/15 text-orange-300 border-orange-500/30' },
-  { name: 'Journal & Conference Finders', color: 'from-purple-500 to-indigo-600', badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30' },
-  { name: 'Datasets & Repositories', color: 'from-green-500 to-emerald-600', badge: 'bg-green-500/15 text-green-300 border-green-500/30' }
+  { name: 'Datasets & Repositories', color: 'from-green-500 to-emerald-600', badge: 'bg-green-500/15 text-green-300 border-green-500/30' },
+  { name: 'Qualitative & Survey Research', color: 'from-amber-500 to-yellow-600', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+  { name: 'Open Science & Collaboration', color: 'from-teal-500 to-cyan-600', badge: 'bg-teal-500/15 text-teal-300 border-teal-500/30' }
 ];
 
 export const CATEGORY_STYLE_MAP = CATEGORIES.reduce((acc, cat) => {

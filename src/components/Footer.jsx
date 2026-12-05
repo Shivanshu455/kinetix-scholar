@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { SITE_CONFIG } from '../config/site.js';
 
 export default function Footer() {
   const footerLinks = [
+    { name: 'Guides', path: '/guides' },
     { name: 'About', path: '/about' },
     { name: 'Privacy', path: '/privacy' },
     { name: 'Terms', path: '/terms' },
@@ -20,13 +22,13 @@ export default function Footer() {
             <Link
               key={item.path}
               to={item.path}
-              className="text-[var(--color-navy-soft)] hover:text-white hover:underline transition-colors duration-150 py-1 focus-visible:outline-[var(--color-amber)]"
+              className="text-[var(--color-navy-soft)] hover:text-white hover:underline transition-colors duration-150 min-h-[44px] inline-flex items-center focus-visible:outline-[var(--color-amber)]"
             >
               {item.name}
             </Link>
           ))}
           <a
-            href="https://github.com/shiivammaurya/kinetix-scholar"
+            href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--color-navy-soft)] hover:text-white hover:underline transition-colors duration-150 py-1 focus-visible:outline-[var(--color-amber)]"

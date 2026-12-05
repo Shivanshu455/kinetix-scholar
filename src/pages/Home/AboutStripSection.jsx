@@ -8,7 +8,7 @@ export default function AboutStripSection() {
         About this site
       </h2>
       <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed max-w-[70ch]">
-        Tools are picked by hand and each link points to the official site. If a link is broken or a tool is missing, tell us on the{' '}
+        Tools are chosen for research use, and every link goes to the official site. Links are checked with a script and spot-checked by hand. If a link is broken or something is missing, tell us on the{' '}
         <Link to="/about" className="text-[var(--color-blue)] hover:underline font-medium">
           About page
         </Link>

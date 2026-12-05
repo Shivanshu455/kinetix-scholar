@@ -6,7 +6,7 @@ import { STACK_ARCHITECT_PRESETS } from '../../data/presets.js';
 import { ACADEMIC_TEMPLATES } from '../../data/templates.js';
 import { ALL_TOOLS } from '../../data/tools.js';
 
-export default function StackArchitectSection({ isDark }) {
+export default function StackArchitectSection() {
   const navigate = useNavigate();
   const { setInspectTemplate } = useApp();
   const [selectedStackPresetId, setSelectedStackPresetId] = useState('stack-q1-empirical');
@@ -20,14 +20,14 @@ export default function StackArchitectSection({ isDark }) {
 
   return (
     <section className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-medium text-[#5c5c5c]">
+          <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-ink)]">
             Suggested tool stacks
-          </span>
-          <h2 className={`text-xl sm:text-2xl font-bold mt-0.5 ${isDark ? 'text-white' : 'text-[#1a1a1a]'}`}>
-            Software stack presets by publication target
           </h2>
+          <p className="text-sm text-[var(--color-ink-soft)] mt-1">
+            Common software combinations by paper type.
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -36,12 +36,10 @@ export default function StackArchitectSection({ isDark }) {
               key={preset.id}
               type="button"
               onClick={() => setSelectedStackPresetId(preset.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              className={`px-3 py-2 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer min-h-[44px] ${
                 selectedStackPresetId === preset.id
-                  ? `bg-gradient-to-r ${preset.gradient} text-white border-transparent shadow-md`
-                  : isDark
-                  ? 'bg-[#0E1320] text-slate-300 border-white/10 hover:border-white/25'
-                  : 'bg-white text-slate-700 border-slate-200'
+                  ? 'bg-[var(--color-navy)] text-white border-[var(--color-navy)]'
+                  : 'bg-[var(--color-surface)] text-[var(--color-ink)] border-[var(--color-line)] hover:border-[#b8b5ad]'
               }`}
             >
               {preset.label}
@@ -50,23 +48,14 @@ export default function StackArchitectSection({ isDark }) {
         </div>
       </div>
 
-      <div
-        className={`rounded-2xl border p-6 space-y-6 ${
-          isDark ? 'bg-[#0D1322]/90 border-white/10' : 'bg-white border-slate-200/90 shadow-xs'
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
+      <div className="rounded-[6px] border border-[var(--color-line)] bg-[var(--color-surface)] p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--color-line)]">
           <div>
-            <div className="flex items-center gap-2.5">
-              <h3 className={`text-lg font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                {activeStackPreset.label}
-              </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                {activeStackPreset.badge}
-              </span>
-            </div>
-            <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-[#5c5c5c]'}`}>
-              Field: {activeStackPreset.field}, estimated timeline: {activeStackPreset.duration}
+            <h3 className="font-serif text-lg font-bold text-[var(--color-ink)]">
+              {activeStackPreset.label}
+            </h3>
+            <p className="text-xs mt-1 text-[var(--color-ink-soft)]">
+              Field: {activeStackPreset.field}. Estimated timeline: {activeStackPreset.duration}.
             </p>
           </div>
 
@@ -78,7 +67,7 @@ export default function StackArchitectSection({ isDark }) {
               );
               if (tpl) setInspectTemplate(tpl);
             }}
-            className="px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[#e4e2dc] bg-white text-[#1f4e9c] hover:border-[#b8b5ad] cursor-pointer min-h-[44px]"
+            className="px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-blue)] hover:border-[#b8b5ad] cursor-pointer min-h-[44px]"
           >
             View template for this stack
           </button>
@@ -92,29 +81,25 @@ export default function StackArchitectSection({ isDark }) {
             return (
               <div
                 key={step.stage}
-                className={`p-4 rounded-xl border flex flex-col justify-between gap-3 ${
-                  isDark
-                    ? 'bg-white/[0.02] border-white/10 hover:border-indigo-500/40'
-                    : 'bg-slate-50/70 border-slate-200/80'
-                }`}
+                className="p-4 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-page)] flex flex-col justify-between gap-3"
               >
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-indigo-400">
+                  <span className="text-xs font-mono font-medium text-[var(--color-ink-soft)]">
                     {step.stage}
                   </span>
-                  <div className={`text-sm font-extrabold mt-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  <div className="text-sm font-semibold mt-1 text-[var(--color-ink)]">
                     {step.toolName}
                   </div>
-                  <p className={`text-xs mt-1 leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                  <p className="text-xs mt-1 leading-relaxed text-[var(--color-ink-soft)]">
                     {step.reason}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-[#e4e2dc] flex items-center justify-between">
+                <div className="pt-2 border-t border-[var(--color-line)] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => navigate(`/ai-research-tools?q=${encodeURIComponent(step.toolName)}`)}
-                    className="text-xs font-medium text-[#5c5c5c] hover:text-[#1a1a1a] cursor-pointer"
+                    className="text-xs font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] cursor-pointer"
                   >
                     Find in directory
                   </button>
@@ -123,7 +108,7 @@ export default function StackArchitectSection({ isDark }) {
                       href={matchedTool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1f4e9c] hover:text-[#173b78] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-blue)] hover:text-[var(--color-blue-hover)] hover:underline"
                     >
                       <span>Open tool</span>
                       <ExternalLink className="w-3 h-3" />

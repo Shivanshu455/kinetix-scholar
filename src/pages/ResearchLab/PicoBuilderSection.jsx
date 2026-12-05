@@ -1,143 +1,211 @@
 import React, { useState, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
 
-export default function PicoBuilderSection({ isDark }) {
-  const [picoPopulation, setPicoPopulation] = useState('deep learning OR transformer models');
-  const [picoIntervention, setPicoIntervention] = useState('intrusion detection OR zero-day attack');
-  const [picoOutcome, setPicoOutcome] = useState('false positive rate OR latency');
-  const [picoExclude, setPicoExclude] = useState('survey, review');
-  const [picoYearStart, setPicoYearStart] = useState('2022');
+export default function PicoBuilderSection() {
+  const [mode, setMode] = useState('topic'); // 'topic' | 'pico'
+  const [concept1, setConcept1] = useState('deep learning OR transformer models');
+  const [concept2, setConcept2] = useState('intrusion detection OR zero-day attack');
+  const [concept3, setConcept3] = useState('false positive rate OR latency');
+  const [excludeTerms, setExcludeTerms] = useState('survey, review');
+  const [yearStart, setYearStart] = useState('2022');
   const [copiedQueryType, setCopiedQueryType] = useState('');
 
+  const labels =
+    mode === 'pico'
+      ? {
+          first: 'Population',
+          second: 'Intervention',
+          third: 'Outcome',
+          exclude: 'Exclude terms'
+        }
+      : {
+          first: 'Concept 1',
+          second: 'Concept 2',
+          third: 'Concept 3 (optional)',
+          exclude: 'Exclude terms'
+        };
+
   const synthesizedQueries = useMemo(() => {
-    const formatTerms = (raw) =>
+    const parseTerms = (raw) =>
       raw
-        .split(/OR|,/i)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .map((s) => (s.includes(' ') ? `"${s}"` : s));
+        .split(/,|\bOR\b/i)
+        .map((s) => s.trim().replace(/^"+|"+$/g, '').trim())
+        .filter(Boolean);
 
-    const pTerms = formatTerms(picoPopulation);
-    const iTerms = formatTerms(picoIntervention);
-    const oTerms = formatTerms(picoOutcome);
-    const exTerms = formatTerms(picoExclude);
+    const quotePhrase = (term) => (/\s/.test(term) ? `"${term}"` : term);
 
-    const pBlock = pTerms.length ? `(${pTerms.join(' OR ')})` : '';
-    const iBlock = iTerms.length ? `(${iTerms.join(' OR ')})` : '';
-    const oBlock = oTerms.length ? `(${oTerms.join(' OR ')})` : '';
-    const exBlock = exTerms.length ? ` AND NOT (${exTerms.join(' OR ')})` : '';
+    const t1 = parseTerms(concept1);
+    const t2 = parseTerms(concept2);
+    const t3 = parseTerms(concept3);
+    const ex = parseTerms(excludeTerms);
 
-    const coreAnd = [pBlock, iBlock, oBlock].filter(Boolean).join(' AND ');
+    const q1 = t1.map(quotePhrase);
+    const q2 = t2.map(quotePhrase);
+    const q3 = t3.map(quotePhrase);
+    const qEx = ex.map(quotePhrase);
 
-    const scopus = `TITLE-ABS-KEY ( ${coreAnd}${exBlock} ) AND PUBYEAR > ${
-      Number(picoYearStart) - 1
-    }`;
-    const wos = `TS=(${coreAnd}${exBlock}) AND PY=(${picoYearStart}-2026)`;
-    const pubmed = `${[
-      pTerms.length ? `(${pTerms.map((t) => `${t}[Title/Abstract]`).join(' OR ')})` : '',
-      iTerms.length ? `(${iTerms.map((t) => `${t}[Title/Abstract]`).join(' OR ')})` : '',
-      oTerms.length ? `(${oTerms.map((t) => `${t}[Title/Abstract]`).join(' OR ')})` : ''
-    ]
+    const b1 = q1.length ? `(${q1.join(' OR ')})` : '';
+    const b2 = q2.length ? `(${q2.join(' OR ')})` : '';
+    const b3 = q3.length ? `(${q3.join(' OR ')})` : '';
+    const coreAnd = [b1, b2, b3].filter(Boolean).join(' AND ');
+    const exBoolean = qEx.length && coreAnd ? ` AND NOT (${qEx.join(' OR ')})` : '';
+
+    const trimmedYear = String(yearStart || '').trim();
+    const hasYear = /^\d{4}$/.test(trimmedYear);
+    const startYearNum = hasYear ? Number(trimmedYear) : null;
+    const currentYear = new Date().getFullYear();
+
+    const makePubmedBlock = (terms) =>
+      terms.length ? `(${terms.map((t) => `("${t}"[Title/Abstract])`).join(' OR ')})` : '';
+
+    const pubmedCore = [makePubmedBlock(t1), makePubmedBlock(t2), makePubmedBlock(t3)]
       .filter(Boolean)
-      .join(' AND ')}${
-      exTerms.length ? ` NOT (${exTerms.map((t) => `${t}[Publication Type]`).join(' OR ')})` : ''
-    } AND ("${picoYearStart}"[Date - Publication] : "2026"[Date - Publication])`;
+      .join(' AND ');
+    const pubmedExclude =
+      ex.length && pubmedCore ? ` NOT ${makePubmedBlock(ex)}` : '';
+    const pubmedYear =
+      hasYear && pubmedCore
+        ? ` AND ("${trimmedYear}"[Date - Publication] : "3000"[Date - Publication])`
+        : '';
+    const pubmed = pubmedCore ? `${pubmedCore}${pubmedExclude}${pubmedYear}` : '';
 
-    const scholarUrlQuery = `${coreAnd} ${
-      exTerms.length ? exTerms.map((t) => `-${t}`).join(' ') : ''
-    }`.trim();
+    const scopus = coreAnd
+      ? `TITLE-ABS-KEY ( ${coreAnd}${exBoolean} )${
+          hasYear ? ` AND PUBYEAR > ${startYearNum - 1}` : ''
+        }`
+      : '';
+
+    const wos = coreAnd
+      ? `TS=(${coreAnd}${exBoolean})${
+          hasYear ? ` AND PY=(${trimmedYear}-${currentYear})` : ''
+        }`
+      : '';
+
+    const plainQuery = [...q1, ...q2, ...q3].join(' ').trim();
+    const encodedPlain = encodeURIComponent(plainQuery);
+
+    const scholarUrl = hasYear
+      ? `https://scholar.google.com/scholar?as_ylo=${trimmedYear}&q=${encodedPlain}`
+      : `https://scholar.google.com/scholar?q=${encodedPlain}`;
+
+    const semanticUrl = hasYear
+      ? `https://www.semanticscholar.org/search?year%5B0%5D=${trimmedYear}&year%5B1%5D=${currentYear}&q=${encodedPlain}`
+      : `https://www.semanticscholar.org/search?q=${encodedPlain}`;
 
     return {
+      pubmed,
       scopus,
       wos,
-      pubmed,
-      scholarUrlQuery,
-      scholarUrl: `https://scholar.google.com/scholar?as_ylo=${picoYearStart}&q=${encodeURIComponent(
-        scholarUrlQuery
-      )}`,
-      semanticUrl: `https://www.semanticscholar.org/search?year%5B0%5D=${picoYearStart}&year%5B1%5D=2026&q=${encodeURIComponent(
-        [picoPopulation, picoIntervention, picoOutcome].filter(Boolean).join(' ')
-      )}`
+      plainQuery,
+      scholarUrl,
+      semanticUrl
     };
-  }, [picoPopulation, picoIntervention, picoOutcome, picoExclude, picoYearStart]);
+  }, [concept1, concept2, concept3, excludeTerms, yearStart]);
 
   return (
-    <section className="space-y-5">
+    <section id="search-string-builder" className="scroll-mt-20 space-y-5">
       <div>
-        <span className="text-xs font-medium text-[#5c5c5c]">
-          Boolean search query builder
-        </span>
-        <h2 className={`text-xl sm:text-2xl font-bold mt-0.5 ${isDark ? 'text-white' : 'text-[#1a1a1a]'}`}>
-          Build search strings for PubMed, Scopus, and Web of Science
+        <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+          Search string builder
         </h2>
+        <p className="text-sm text-[var(--color-ink-soft)] mt-1">
+          Format Boolean search strings for PubMed, Scopus, and Web of Science, or launch a plain keyword search.
+        </p>
       </div>
 
-      <div
-        className={`rounded-2xl border p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 ${
-          isDark ? 'bg-[#0D1322]/90 border-white/10' : 'bg-white border-slate-200/90 shadow-xs'
-        }`}
-      >
-        <div className="lg:col-span-5 space-y-3.5">
+      <div className="bg-[var(--color-surface)] border border-[var(--color-line)] rounded-[6px] p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 space-y-4">
+          <div role="group" aria-label="Input label mode" className="inline-flex rounded-[6px] border border-[var(--color-line)] bg-[var(--color-page)] p-1">
+            <button
+              type="button"
+              onClick={() => setMode('topic')}
+              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium cursor-pointer min-h-[36px] ${
+                mode === 'topic'
+                  ? 'bg-[var(--color-navy)] text-white'
+                  : 'text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]'
+              }`}
+            >
+              Topic concepts
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('pico')}
+              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium cursor-pointer min-h-[36px] ${
+                mode === 'pico'
+                  ? 'bg-[var(--color-navy)] text-white'
+                  : 'text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]'
+              }`}
+            >
+              PICO (health research)
+            </button>
+          </div>
+
           <div>
-            <label className="block text-xs font-medium text-[#1a1a1a] mb-1">
-              1. Population or context terms (separate with OR)
+            <label htmlFor="builder-c1" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+              {labels.first}
             </label>
             <input
+              id="builder-c1"
               type="text"
-              value={picoPopulation}
-              onChange={(e) => setPicoPopulation(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[#e4e2dc] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#1f4e9c]"
+              value={concept1}
+              onChange={(e) => setConcept1(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1a1a1a] mb-1">
-              2. Intervention or method terms (separate with OR)
+            <label htmlFor="builder-c2" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+              {labels.second}
             </label>
             <input
+              id="builder-c2"
               type="text"
-              value={picoIntervention}
-              onChange={(e) => setPicoIntervention(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[#e4e2dc] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#1f4e9c]"
+              value={concept2}
+              onChange={(e) => setConcept2(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1a1a1a] mb-1">
-              3. Outcome or metric terms (separate with OR)
+            <label htmlFor="builder-c3" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+              {labels.third}
             </label>
             <input
+              id="builder-c3"
               type="text"
-              value={picoOutcome}
-              onChange={(e) => setPicoOutcome(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[#e4e2dc] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#1f4e9c]"
+              value={concept3}
+              onChange={(e) => setConcept3(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#1a1a1a] mb-1">
-                Terms to exclude (NOT)
+              <label htmlFor="builder-exclude" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                {labels.exclude}
               </label>
               <input
+                id="builder-exclude"
                 type="text"
-                value={picoExclude}
-                onChange={(e) => setPicoExclude(e.target.value)}
-                className="w-full px-3 py-2 rounded-[6px] text-xs font-mono border border-[#e4e2dc] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#1f4e9c]"
+                value={excludeTerms}
+                onChange={(e) => setExcludeTerms(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1a1a1a] mb-1">
-                Earliest publication year
+              <label htmlFor="builder-year" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                Published from year
               </label>
               <input
+                id="builder-year"
                 type="number"
-                min="1990"
-                max="2026"
-                value={picoYearStart}
-                onChange={(e) => setPicoYearStart(e.target.value)}
-                className="w-full px-3 py-2 rounded-[6px] text-xs font-mono border border-[#e4e2dc] bg-white text-[#1a1a1a] focus:outline-none focus:border-[#1f4e9c]"
+                min="1900"
+                max="2100"
+                placeholder="Optional"
+                value={yearStart}
+                onChange={(e) => setYearStart(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
               />
             </div>
           </div>
@@ -147,7 +215,7 @@ export default function PicoBuilderSection({ isDark }) {
               href={synthesizedQueries.scholarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-xs font-medium bg-[#1f4e9c] hover:bg-[#173b78] text-white min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white min-h-[44px]"
             >
               <span>Search on Google Scholar</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -156,7 +224,7 @@ export default function PicoBuilderSection({ isDark }) {
               href={synthesizedQueries.semanticUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[#e4e2dc] bg-white hover:bg-[#f5f4f0] text-[#1a1a1a] min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white hover:bg-[var(--color-page)] text-[var(--color-ink)] min-h-[44px]"
             >
               <span>Search on Semantic Scholar</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -166,37 +234,43 @@ export default function PicoBuilderSection({ isDark }) {
 
         <div className="lg:col-span-7 space-y-3">
           {[
-            { id: 'scopus', title: 'Scopus Advanced Search (TITLE-ABS-KEY)', code: synthesizedQueries.scopus },
-            { id: 'wos', title: 'Web of Science Core Collection (TS=)', code: synthesizedQueries.wos },
-            { id: 'pubmed', title: 'PubMed / MEDLINE Entrez Syntax', code: synthesizedQueries.pubmed }
+            { id: 'pubmed', title: 'PubMed', code: synthesizedQueries.pubmed },
+            { id: 'scopus', title: 'Scopus', code: synthesizedQueries.scopus },
+            { id: 'wos', title: 'Web of Science', code: synthesizedQueries.wos }
           ].map((db) => (
             <div
               key={db.id}
-              className="p-3.5 rounded-xl border bg-black/60 border-white/10"
+              className="p-4 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-page)]"
             >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[11px] font-bold text-indigo-300">{db.title}</span>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-semibold text-[var(--color-ink)]">{db.title}</span>
                 <button
                   type="button"
+                  disabled={!db.code}
                   onClick={() => {
+                    if (!db.code) return;
                     try {
                       navigator.clipboard.writeText(db.code);
                       setCopiedQueryType(db.id);
                       setTimeout(() => setCopiedQueryType(''), 2000);
                     } catch {
-                      // Ignore
+                      // Ignore clipboard errors
                     }
                   }}
-                  className="px-2.5 py-1 rounded-[4px] text-xs font-medium border border-[#e4e2dc] bg-white text-[#1a1a1a] hover:bg-[#f5f4f0] cursor-pointer"
+                  className="px-3 py-1 rounded-[4px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[32px]"
                 >
-                  {copiedQueryType === db.id ? 'Copied' : 'Copy search string'}
+                  {copiedQueryType === db.id ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <pre className="text-xs font-mono text-emerald-300 whitespace-pre-wrap break-words leading-relaxed">
-                {db.code}
+              <pre className="text-xs font-mono text-[var(--color-ink)] whitespace-pre-wrap break-words leading-relaxed">
+                {db.code || 'Enter terms on the left to generate a search string.'}
               </pre>
             </div>
           ))}
+
+          <p className="text-xs text-[var(--color-ink-soft)] pt-1 leading-relaxed">
+            Check each database's search syntax before relying on a string. Field codes and wildcards differ between databases.
+          </p>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ export function AppProvider({ children }) {
 
   // Saved bookmarks & manuscript audit
   const [savedIds, setSavedIds] = useLocalStorage('kinetix_saved_v3', []);
-  const [checkedAuditIds, setCheckedAuditIds] = useLocalStorage('kinetix_manuscript_audit_v1', ['aud-1', 'aud-3', 'aud-4']);
+  const [checkedAuditIds, setCheckedAuditIds] = useLocalStorage('kinetix_manuscript_audit_v1', []);
 
   const toggleSave = (id) => {
     setSavedIds((prev) =>

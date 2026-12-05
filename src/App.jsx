@@ -1,5 +1,5 @@
 ﻿import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext.jsx';
 import { useDocumentMeta } from './hooks/useDocumentMeta.js';
 
@@ -15,7 +15,12 @@ import Templates from './pages/Templates.jsx';
 import Prompts from './pages/Prompts.jsx';
 import Publish from './pages/Publish/Publish.jsx';
 import ResearchLab from './pages/ResearchLab/ResearchLab.jsx';
-import Workflow from './pages/Workflow.jsx';
+import DeadlineTracker from './pages/DeadlineTracker/DeadlineTracker.jsx';
+import BibtexCleaner from './pages/BibtexCleaner/BibtexCleaner.jsx';
+import WordCounter from './pages/WordCounter/WordCounter.jsx';
+import CsvToLatex from './pages/CsvToLatex/CsvToLatex.jsx';
+import GuidesHub from './pages/Guides/GuidesHub.jsx';
+import GuideDetail from './pages/Guides/GuideDetail.jsx';
 import Saved from './pages/Saved.jsx';
 import About from './pages/About.jsx';
 import Privacy from './pages/Privacy.jsx';
@@ -62,8 +67,15 @@ function AppContent() {
         <Route path="/academic-templates" element={<Templates />} />
         <Route path="/academic-prompt-vault" element={<Prompts />} />
         <Route path="/conferences-and-journals" element={<Publish />} />
-        <Route path="/research-lab-pico-builder" element={<ResearchLab />} />
-        <Route path="/research-lifecycle-workflow" element={<Workflow />} />
+        <Route path="/utilities" element={<ResearchLab />} />
+        <Route path="/utilities/deadline-tracker" element={<DeadlineTracker />} />
+        <Route path="/utilities/bibtex-cleaner" element={<BibtexCleaner />} />
+        <Route path="/utilities/word-counter" element={<WordCounter />} />
+        <Route path="/utilities/csv-to-latex" element={<CsvToLatex />} />
+        <Route path="/guides" element={<GuidesHub />} />
+        <Route path="/guides/:slug" element={<GuideDetail />} />
+        <Route path="/research-lab-pico-builder" element={<Navigate to="/utilities" replace />} />
+        <Route path="/research-lifecycle-workflow" element={<Navigate to="/" replace />} />
         <Route path="/saved-instruments" element={<Saved />} />
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />
