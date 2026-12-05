@@ -30,7 +30,7 @@ export default function StageListSection() {
       description: 'Search engines, citation maps and review software.',
       links: [
         { label: 'Literature tools', path: '/ai-research-tools?category=Literature+Discovery' },
-        { label: 'Boolean search builder', path: '/research-lab-pico-builder' }
+        { label: 'Search string builder', path: '/utilities#search-string-builder' }
       ]
     },
     {
@@ -65,8 +65,8 @@ export default function StageListSection() {
       title: 'Choose a venue and submit',
       description: 'Journal finders and the pre-submission checklist.',
       links: [
-        { label: 'Journal finders', path: '/ai-research-tools?category=Journal+%26+Conference+Finders' },
-        { label: 'Checklist', path: '/research-lab-pico-builder' }
+        { label: 'Journal finders', path: '/conferences-and-journals#find-more' },
+        { label: 'Pre-submission checklist', path: '/utilities#pre-submission-checklist' }
       ]
     }
   ];

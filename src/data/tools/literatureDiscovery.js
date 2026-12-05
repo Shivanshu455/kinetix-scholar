@@ -1,0 +1,200 @@
+export const LITERATURE_DISCOVERY_TOOLS = [
+  {
+    id: 'lit-5',
+    name: 'BASE',
+    category: 'Literature Discovery',
+    url: 'https://www.base-search.net',
+    desc: 'Search engine for academic web resources, with a focus on open access documents.',
+    stage: '02. Literature Search',
+    tags: ['search engine', 'academic', 'open access'],
+    baseScore: 8900,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-6',
+    name: 'PubMed',
+    category: 'Literature Discovery',
+    url: 'https://pubmed.ncbi.nlm.nih.gov',
+    desc: 'Biomedical literature search from the US National Library of Medicine.',
+    stage: '02. Literature Search',
+    tags: ['biomedical', 'literature search', 'medicine'],
+    baseScore: 8890,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-7',
+    name: 'Europe PMC',
+    category: 'Literature Discovery',
+    url: 'https://europepmc.org',
+    desc: 'Free access to life science articles, preprints and patents.',
+    stage: '02. Literature Search',
+    tags: ['life science', 'articles', 'preprints'],
+    baseScore: 8880,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-8',
+    name: 'Crossref Metadata Search',
+    category: 'Literature Discovery',
+    url: 'https://search.crossref.org',
+    desc: 'Look up articles and DOIs registered with Crossref.',
+    stage: '02. Literature Search',
+    tags: ['articles', 'dois', 'metadata'],
+    baseScore: 8870,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-9',
+    name: 'DBLP',
+    category: 'Literature Discovery',
+    url: 'https://dblp.org',
+    desc: 'Bibliography of computer science publications and venues.',
+    stage: '02. Literature Search',
+    tags: ['bibliography', 'computer science', 'publications'],
+    baseScore: 8860,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-10',
+    name: 'ERIC',
+    category: 'Literature Discovery',
+    url: 'https://eric.ed.gov',
+    desc: 'Education research database from the US Institute of Education Sciences.',
+    stage: '02. Literature Search',
+    tags: ['education', 'research', 'database'],
+    baseScore: 8850,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-11',
+    name: 'Unpaywall',
+    category: 'Literature Discovery',
+    url: 'https://unpaywall.org',
+    desc: 'Finds legal open access copies of paywalled articles.',
+    stage: '02. Literature Search',
+    tags: ['open access', 'articles', 'paywalled'],
+    baseScore: 8840,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-12',
+    name: 'Open Access Button',
+    category: 'Literature Discovery',
+    url: 'https://openaccessbutton.org',
+    desc: 'Helps you find open access versions of articles.',
+    stage: '02. Literature Search',
+    tags: ['open access', 'articles', 'versions'],
+    baseScore: 8830,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-13',
+    name: 'HAL',
+    category: 'Literature Discovery',
+    url: 'https://hal.science',
+    desc: 'Open archive for research papers, mainly from French institutions.',
+    stage: '02. Literature Search',
+    tags: ['open archive', 'research papers', 'institutions'],
+    baseScore: 8820,
+    pricing: 'free'
+  },
+  {
+    id: 'lit-14',
+    name: 'Undermind',
+    category: 'Literature Discovery',
+    url: 'https://www.undermind.ai',
+    desc: 'Search assistant for scientific literature.',
+    stage: '02. Literature Search',
+    tags: ['search assistant', 'scientific', 'literature'],
+    baseScore: 8810,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-15',
+    name: 'Dimensions',
+    category: 'Literature Discovery',
+    url: 'https://www.dimensions.ai',
+    desc: 'Linked database of publications, grants, patents and clinical trials.',
+    stage: '02. Literature Search',
+    tags: ['database', 'publications', 'patents'],
+    baseScore: 8800,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-16',
+    name: 'JSTOR',
+    category: 'Literature Discovery',
+    url: 'https://www.jstor.org',
+    desc: 'Digital library of journals, books and primary sources, some of it free to read.',
+    stage: '02. Literature Search',
+    tags: ['digital library', 'journals', 'books'],
+    baseScore: 8790,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-17',
+    name: 'IEEE Xplore',
+    category: 'Literature Discovery',
+    url: 'https://ieeexplore.ieee.org',
+    desc: 'Digital library for IEEE journals and conference papers.',
+    stage: '02. Literature Search',
+    tags: ['digital library', 'journals', 'conference papers'],
+    baseScore: 8780,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-18',
+    name: 'ACM Digital Library',
+    category: 'Literature Discovery',
+    url: 'https://dl.acm.org',
+    desc: 'Digital library for ACM publications in computing.',
+    stage: '02. Literature Search',
+    tags: ['digital library', 'publications', 'computing'],
+    baseScore: 8770,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-19',
+    name: 'ScienceDirect',
+    category: 'Literature Discovery',
+    url: 'https://www.sciencedirect.com',
+    desc: 'Elsevier platform for journal articles and book chapters.',
+    stage: '02. Literature Search',
+    tags: ['platform', 'journal articles', 'book chapters'],
+    baseScore: 8760,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-20',
+    name: 'SpringerLink',
+    category: 'Literature Discovery',
+    url: 'https://link.springer.com',
+    desc: 'Springer platform for journals, books and conference proceedings.',
+    stage: '02. Literature Search',
+    tags: ['platform', 'journals', 'conference proceedings'],
+    baseScore: 8750,
+    pricing: 'unknown'
+  },
+  {
+    id: 'lit-21',
+    name: 'Scopus',
+    category: 'Literature Discovery',
+    url: 'https://www.scopus.com',
+    desc: 'Abstract and citation database of peer-reviewed literature.',
+    stage: '02. Literature Search',
+    tags: ['abstract', 'citation', 'peer-reviewed'],
+    baseScore: 8740,
+    pricing: 'paid'
+  },
+  {
+    id: 'lit-22',
+    name: 'Web of Science',
+    category: 'Literature Discovery',
+    url: 'https://www.webofscience.com',
+    desc: 'Citation index covering journals, books and conference proceedings.',
+    stage: '02. Literature Search',
+    tags: ['citation index', 'journals', 'conference proceedings'],
+    baseScore: 8730,
+    pricing: 'paid'
+  }
+];

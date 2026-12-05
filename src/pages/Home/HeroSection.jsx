@@ -19,8 +19,8 @@ export default function HeroSection() {
     { label: 'IEEE conference template', path: '/academic-templates' },
     { label: 'Springer Nature template', path: '/academic-templates' },
     { label: 'Elsevier template', path: '/academic-templates' },
-    { label: 'Boolean search builder', path: '/research-lab-pico-builder' },
-    { label: 'Pre-submission checklist', path: '/research-lab-pico-builder' },
+    { label: 'Search string builder', path: '/utilities#search-string-builder' },
+    { label: 'Pre-submission checklist', path: '/utilities#pre-submission-checklist' },
     { label: 'Prompt vault', path: '/academic-prompt-vault' }
   ];
 

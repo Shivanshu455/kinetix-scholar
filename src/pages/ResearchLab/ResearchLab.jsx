@@ -1,72 +1,92 @@
-import React, { useState } from 'react';
-import { FileText } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.jsx';
-import { STACK_ARCHITECT_PRESETS } from '../../data/presets.js';
-import { MANUSCRIPT_AUDIT_ITEMS } from '../../data/audit.js';
 import StackArchitectSection from './StackArchitectSection.jsx';
 import PicoBuilderSection from './PicoBuilderSection.jsx';
 import ManuscriptAuditorSection from './ManuscriptAuditorSection.jsx';
 import PageHeader from '../../components/ui/PageHeader.jsx';
 
 export default function ResearchLab() {
-  const { isDark, checkedAuditIds, toggleAuditItem } = useApp();
-  const [copiedBlueprint, setCopiedBlueprint] = useState(false);
+  const { isDark, checkedAuditIds, setCheckedAuditIds, toggleAuditItem } = useApp();
 
-  const activeStackPreset = STACK_ARCHITECT_PRESETS[0];
-
-  const auditReadinessScore = Math.round(
-    (checkedAuditIds.length / MANUSCRIPT_AUDIT_ITEMS.length) * 100
-  );
-
-  const handleCopyStackBlueprint = () => {
-    const md = `# Kinetix Scholar: Software stack for ${activeStackPreset.label}
-Field: ${activeStackPreset.field}
-Target Standard: ${activeStackPreset.badge} (${activeStackPreset.duration})
-
-## Suggested ${activeStackPreset.architecture.length}-stage tool pipeline
-${activeStackPreset.architecture
-  .map((item) => `- **${item.stage}**: ${item.toolName}, ${item.reason}`)
-  .join('\n')}
-
-## Pre-submission checklist progress: ${auditReadinessScore}% (${checkedAuditIds.length}/${MANUSCRIPT_AUDIT_ITEMS.length} completed)`;
-    try {
-      navigator.clipboard.writeText(md);
-      setCopiedBlueprint(true);
-      setTimeout(() => setCopiedBlueprint(false), 2200);
-    } catch {
-      // Ignore clipboard error
+  const availableUtilities = [
+    {
+      title: 'Search string builder',
+      href: '#search-string-builder',
+      desc: 'Build Boolean queries for PubMed, Scopus, and Web of Science, or open plain searches in Google Scholar and Semantic Scholar.'
+    },
+    {
+      title: 'Pre-submission checklist',
+      href: '#pre-submission-checklist',
+      desc: 'Check titles, abstracts, methods, figures, and disclosures in your browser before submitting.'
+    },
+    {
+      title: 'Deadline tracker',
+      to: '/utilities/deadline-tracker',
+      desc: 'Save submission dates in your browser and export calendar files (.ics) with reminders.'
+    },
+    {
+      title: 'BibTeX cleaner',
+      to: '/utilities/bibtex-cleaner',
+      desc: 'Remove duplicates and empty fields and protect capital letters in titles in your browser.'
+    },
+    {
+      title: 'Word and character counter',
+      to: '/utilities/word-counter',
+      desc: 'Count words, characters, sentences, and paragraphs and check an abstract against a word limit.'
+    },
+    {
+      title: 'CSV to LaTeX table',
+      to: '/utilities/csv-to-latex',
+      desc: 'Turn Excel or CSV tables into booktabs LaTeX code with escaping and bold best values.'
     }
-  };
+  ];
+
+  const cardClass =
+    'block p-5 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-surface)] hover:border-[var(--color-blue)] transition-colors space-y-1.5';
 
   return (
     <div className="flex-1 flex flex-col">
       <PageHeader
-        title="Research lab and utilities"
-        description="Tools to assemble software for your project, build Boolean search strings for systematic reviews, and check a pre-submission paper checklist."
+        title="Free utilities"
+        description="Small tools that run in your browser. Nothing you type is sent anywhere."
         tint="green"
-      >
-        <button
-          type="button"
-          onClick={handleCopyStackBlueprint}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[6px] text-xs font-medium bg-[var(--color-navy)] hover:bg-[#1f3560] text-white cursor-pointer min-h-[44px]"
-        >
-          <FileText className="w-4 h-4" />
-          <span>
-            {copiedBlueprint
-              ? 'Copied markdown summary'
-              : 'Copy markdown summary'}
-          </span>
-        </button>
-      </PageHeader>
+      />
 
       <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 py-8 space-y-12">
-        <StackArchitectSection isDark={isDark} />
-        <PicoBuilderSection isDark={isDark} />
+        <section aria-label="Available utilities" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {availableUtilities.map((util) =>
+            util.to ? (
+              <Link key={util.to} to={util.to} className={cardClass}>
+                <h2 className="font-serif text-lg font-bold text-[var(--color-ink)]">
+                  {util.title}
+                </h2>
+                <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">
+                  {util.desc}
+                </p>
+              </Link>
+            ) : (
+              <a key={util.href} href={util.href} className={cardClass}>
+                <h2 className="font-serif text-lg font-bold text-[var(--color-ink)]">
+                  {util.title}
+                </h2>
+                <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">
+                  {util.desc}
+                </p>
+              </a>
+            )
+          )}
+        </section>
+
+        <PicoBuilderSection />
+
         <ManuscriptAuditorSection
-          isDark={isDark}
           checkedAuditIds={checkedAuditIds}
           onToggleAuditItem={toggleAuditItem}
+          onClearAudit={() => setCheckedAuditIds([])}
         />
+
+        <StackArchitectSection isDark={isDark} />
       </main>
     </div>
   );

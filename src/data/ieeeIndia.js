@@ -69,18 +69,18 @@ export const IEEE_INDIA = [
     officialUrl: 'https://bgibhopal.com/icetics-2027/',
     checkedOn: '2026-11-18'
   },
-  {
-    id: 'coep-con-2027',
-    name: 'IEEE COEP CON 2027 (International Conference on Cutting-Edge Innovations, Research Advancements, and Sustainable Solutions in Multidisciplinary Engineering)',
-    city: 'Pune',
-    state: 'Maharashtra',
-    startDate: '2027-06-04',
-    endDate: '2027-06-06',
-    deadline: '2027-03-31',
-    recordNumber: 'See IEEE conference search',
-    sponsorship: 'COEP Technological University & IEEE Pune Section',
-    mode: 'Hybrid',
-    officialUrl: 'https://coeptech.ac.in/',
-    checkedOn: '2026-11-18'
-  }
-];
+{
+  id: 'spert-2027',
+  name: 'IEEE SPERT 2027 (IEEE International Conference on Smart Power, Energy, Renewables, and Transportation)',
+  city: 'Surat',
+  state: 'Gujarat',
+  startDate: '2027-06-07',
+  endDate: '2027-06-09',
+  deadline: '2026-12-15',
+  recordNumber: null,
+  sponsorship: 'Technical co-sponsorship (IEEE IAS, PELS and IES)',
+  mode: null,
+  officialUrl: 'https://www.spert.in/',
+  checkedOn: null, // set to today's date only after you have verified it
+},
+]

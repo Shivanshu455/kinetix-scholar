@@ -5,7 +5,7 @@ export const HOMEPAGE_GOALS = [
     title: 'Original Research Paper',
     desc: 'Identify a novel research gap, run reproducible experiments, format in IEEE/Springer LaTeX, and match with Q1/Q2 journals.',
     stage: '10. Paper Writing',
-    tools: ['Semantic Scholar', 'Connected Papers', 'Overleaf', 'Elsevier Journal Finder']
+    tools: ['Semantic Scholar', 'Connected Papers', 'Overleaf']
   },
   {
     id: 'goal-review',

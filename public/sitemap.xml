@@ -37,17 +37,80 @@
   </url>
 
   <url>
-    <loc>https://kinetix-scholar.vercel.app/research-lab-pico-builder</loc>
-    <lastmod>2026-11-17</lastmod>
+    <loc>https://kinetix-scholar.vercel.app/utilities</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://kinetix-scholar.vercel.app/research-lifecycle-workflow</loc>
-    <lastmod>2026-11-17</lastmod>
+    <loc>https://kinetix-scholar.vercel.app/utilities/deadline-tracker</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/utilities/bibtex-cleaner</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/utilities/word-counter</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/utilities/csv-to-latex</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/guides</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/guides/check-an-ieee-conference</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/about</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/privacy</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/terms</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://kinetix-scholar.vercel.app/ai-use-policy</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
 </urlset>

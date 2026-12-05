@@ -7,7 +7,7 @@ Kinetix Scholar is a free, no-login, no-backend research hub for students,
 academics, and independent researchers. It provides curated directories of
 real AI-assisted research tools, direct links to official publisher LaTeX
 and Word templates, copy-ready academic writing prompts, an interactive
-Boolean/PICO search-string builder, and a research lifecycle workflow guide.
+search string builder, and a pre-submission checklist.
 
 No registration required. No data is collected. All tool links point to
 third-party services; Kinetix Scholar does not host or operate any of them.
@@ -23,10 +23,10 @@ and a rotating Scientific Discovery Chronicle panel.
 
 ### /ai-research-tools — AI Research Tools Directory
 A curated, hand-written directory of real research tools organised into
-12 categories: Literature Discovery, Literature Mapping, Systematic Review,
+11 categories: Literature Discovery, Literature Mapping, Systematic Review,
 PDF & Paper Analysis, Academic Writing, Thesis & Patents, Citations &
 References, Data & Statistics, Coding & ML, Visualization & Diagrams,
-Journal & Conference Finders, and Datasets & Repositories.
+and Datasets & Repositories.
 Includes keyword search, category filter, usage-ranked sorting
 (localStorage), and bookmark/save functionality.
 
@@ -49,26 +49,30 @@ Perplexity, Google NotebookLM, etc.). Organised across six workflow stages:
 Prompts include fill-in placeholders (domain, venue, level). Users supply
 their own AI tool; Kinetix Scholar does not operate any AI service.
 
-### /research-lab-pico-builder — Research Lab & PICO Builder
-Two interactive utilities:
-- Boolean/PICO Query Synthesizer: generates formatted search strings for
-  Scopus, Web of Science, PubMed, and Google Scholar from user-supplied
-  Population, Intervention, Outcome, and Exclusion terms with a year range.
-- Pre-Submission Manuscript Readiness Auditor: a 12-item checklist
-  (title/abstract quality, citation lineage, statistical rigour, figures,
-  open-science statements, formatting) with a live readiness score stored
-  in localStorage.
-Also includes a Research Stack Architect panel with four preset pipelines
-(Q1 Empirical Paper, PRISMA Systematic Review, PhD Dissertation, Patent
-Filing) showing recommended tools and their roles at each stage.
+### /utilities - Utilities
+Browser-based utilities:
+- Search string builder: generates formatted search strings for PubMed, Scopus,
+  and Web of Science from Topic concepts or PICO terms with an optional start year.
+- Pre-submission checklist: a 12-item checklist stored in localStorage.
+- Deadline tracker (/utilities/deadline-tracker): track paper and conference
+  deadlines in browser localStorage, download iCalendar (.ics) reminders, and
+  export or restore JSON backups.
+- BibTeX cleaner (/utilities/bibtex-cleaner): clean .bib files in your browser
+  by removing duplicates and empty fields, protecting acronyms in titles,
+  normalizing delimiters, and optionally renaming or sorting keys.
+- Word and character counter (/utilities/word-counter): count words,
+  characters, sentences, and paragraphs in your browser and check text against
+  a word limit or range.
+- CSV to LaTeX table (/utilities/csv-to-latex): paste Excel or CSV tables to
+  generate LaTeX table code in your browser with booktabs formatting, escaping,
+  rounding, and bold best-value highlighting.
+Also includes software stack presets showing recommended tools at each stage.
 
-### /research-lifecycle-workflow — Research Lifecycle Workflow
-A nine-stage annotated guide to the full academic research lifecycle:
-(01) Idea & Prior Art, (02) Literature Search, (03) Systematic Review,
-(04) Research Gap & Question, (05) Methodology & Power, (06) Experiments
-& Code, (07) Data Analysis & Plots, (08) Manuscript & LaTeX Writing,
-(09) Journal Selection & Publication. Each stage names the recommended
-free tools from the directory.
+### /guides - Guides
+Short guides for getting a paper ready to submit:
+- How to check an IEEE conference before you submit (/guides/check-an-ieee-conference):
+  eight checks to run before sending a paper or paying a fee to a conference
+  that uses the IEEE name.
 
 ---
 

@@ -1,0 +1,211 @@
+export const CODING_ML_TOOLS = [
+  {
+    id: 'cod-4',
+    name: 'Jupyter',
+    category: 'Coding & ML',
+    url: 'https://jupyter.org',
+    desc: 'Open-source notebooks that combine code, text and results.',
+    stage: '08. Experiment',
+    tags: ['open-source notebooks', 'code', 'results'],
+    baseScore: 8900,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-5',
+    name: 'Binder',
+    category: 'Coding & ML',
+    url: 'https://mybinder.org',
+    desc: 'Turns a GitHub repository into notebooks you can run in the browser.',
+    stage: '08. Experiment',
+    tags: ['github repository', 'notebooks', 'browser'],
+    baseScore: 8890,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-6',
+    name: 'Kaggle',
+    category: 'Coding & ML',
+    url: 'https://www.kaggle.com',
+    desc: 'Platform for datasets, notebooks and data science competitions.',
+    stage: '08. Experiment',
+    tags: ['platform', 'datasets', 'competitions'],
+    baseScore: 8880,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-7',
+    name: 'Anaconda',
+    category: 'Coding & ML',
+    url: 'https://www.anaconda.com',
+    desc: 'Python and R distribution for data science.',
+    stage: '08. Experiment',
+    tags: ['python distribution', 'r distribution', 'data science'],
+    baseScore: 8870,
+    pricing: 'freemium'
+  },
+  {
+    id: 'cod-8',
+    name: 'Visual Studio Code',
+    category: 'Coding & ML',
+    url: 'https://code.visualstudio.com',
+    desc: 'Free code editor with extensions for many languages.',
+    stage: '08. Experiment',
+    tags: ['code editor', 'extensions', 'languages'],
+    baseScore: 8860,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-9',
+    name: 'Spyder',
+    category: 'Coding & ML',
+    url: 'https://www.spyder-ide.org',
+    desc: 'Open-source Python development environment for scientific computing.',
+    stage: '08. Experiment',
+    tags: ['open-source', 'python environment', 'scientific computing'],
+    baseScore: 8850,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-11',
+    name: 'scikit-learn',
+    category: 'Coding & ML',
+    url: 'https://scikit-learn.org',
+    desc: 'Python library for machine learning.',
+    stage: '08. Experiment',
+    tags: ['python library', 'machine learning', 'learning'],
+    baseScore: 8830,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-12',
+    name: 'PyTorch',
+    category: 'Coding & ML',
+    url: 'https://pytorch.org',
+    desc: 'Open-source deep learning framework.',
+    stage: '08. Experiment',
+    tags: ['open-source', 'deep learning', 'framework'],
+    baseScore: 8820,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-13',
+    name: 'TensorFlow',
+    category: 'Coding & ML',
+    url: 'https://www.tensorflow.org',
+    desc: 'Open-source machine learning platform.',
+    stage: '08. Experiment',
+    tags: ['open-source', 'machine learning', 'platform'],
+    baseScore: 8810,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-14',
+    name: 'Keras',
+    category: 'Coding & ML',
+    url: 'https://keras.io',
+    desc: 'High-level deep learning API for Python.',
+    stage: '08. Experiment',
+    tags: ['deep learning', 'api', 'python'],
+    baseScore: 8800,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-15',
+    name: 'OpenML',
+    category: 'Coding & ML',
+    url: 'https://www.openml.org',
+    desc: 'Open platform for sharing datasets, experiments and machine learning results.',
+    stage: '08. Experiment',
+    tags: ['open platform', 'sharing datasets', 'experiments'],
+    baseScore: 8790,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-16',
+    name: 'MLflow',
+    category: 'Coding & ML',
+    url: 'https://mlflow.org',
+    desc: 'Open-source platform for managing machine learning experiments and models.',
+    stage: '08. Experiment',
+    tags: ['open-source platform', 'machine learning', 'experiments'],
+    baseScore: 8780,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-17',
+    name: 'Weights & Biases',
+    category: 'Coding & ML',
+    url: 'https://wandb.ai',
+    desc: 'Tool for tracking machine learning experiments.',
+    stage: '08. Experiment',
+    tags: ['tool', 'tracking', 'experiments'],
+    baseScore: 8770,
+    pricing: 'freemium'
+  },
+  {
+    id: 'cod-18',
+    name: 'DVC',
+    category: 'Coding & ML',
+    url: 'https://dvc.org',
+    desc: 'Version control for data and machine learning projects.',
+    stage: '08. Experiment',
+    tags: ['version control', 'data', 'projects'],
+    baseScore: 8760,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-19',
+    name: 'Git',
+    category: 'Coding & ML',
+    url: 'https://git-scm.com',
+    desc: 'Free distributed version control system.',
+    stage: '08. Experiment',
+    tags: ['distributed', 'version control', 'system'],
+    baseScore: 8750,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-20',
+    name: 'Docker',
+    category: 'Coding & ML',
+    url: 'https://www.docker.com',
+    desc: 'Tool for packaging software in containers so it runs the same everywhere.',
+    stage: '08. Experiment',
+    tags: ['packaging software', 'containers', 'tool'],
+    baseScore: 8740,
+    pricing: 'freemium'
+  },
+  {
+    id: 'cod-21',
+    name: 'Snakemake',
+    category: 'Coding & ML',
+    url: 'https://snakemake.github.io',
+    desc: 'Workflow management system for reproducible data analyses.',
+    stage: '08. Experiment',
+    tags: ['workflow management', 'system', 'reproducible'],
+    baseScore: 8730,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-22',
+    name: 'Nextflow',
+    category: 'Coding & ML',
+    url: 'https://www.nextflow.io',
+    desc: 'Workflow system for scalable and reproducible data pipelines.',
+    stage: '08. Experiment',
+    tags: ['workflow system', 'scalable', 'data pipelines'],
+    baseScore: 8720,
+    pricing: 'free'
+  },
+  {
+    id: 'cod-23',
+    name: 'Code Ocean',
+    category: 'Coding & ML',
+    url: 'https://codeocean.com',
+    desc: 'Platform for sharing and running reproducible research code.',
+    stage: '08. Experiment',
+    tags: ['platform', 'reproducible', 'research code'],
+    baseScore: 8710,
+    pricing: 'freemium'
+  }
+];

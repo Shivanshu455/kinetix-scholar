@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { Search, ExternalLink } from 'lucide-react';
 import { ALL_TOOLS, ANCHOR_TOOLS } from '../data/tools.js';
 import { ACADEMIC_TEMPLATES } from '../data/templates.js';
-import { WORKFLOW_STAGES } from '../data/workflow.js';
 import Tag from './ui/Tag.jsx';
 
 export default function CommandPalette({ show, onClose }) {
@@ -41,7 +40,7 @@ export default function CommandPalette({ show, onClose }) {
             autoFocus
             value={commandQuery}
             onChange={(e) => setCommandQuery(e.target.value)}
-            placeholder="Search tools, templates, or workflow sections..."
+            placeholder="Search tools or templates..."
             className="w-full bg-transparent text-sm focus:outline-none text-[#1a1a1a] placeholder:text-[#5c5c5c]"
           />
           <button
@@ -58,12 +57,11 @@ export default function CommandPalette({ show, onClose }) {
             <div className="text-xs font-semibold text-[#5c5c5c] px-1 mb-2">
               Workspace navigation
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                { label: 'Research Lab & PICO', path: '/research-lab-pico-builder' },
+                { label: 'Utilities', path: '/utilities' },
                 { label: 'AI research tools', path: '/ai-research-tools' },
-                { label: 'Publisher templates', path: '/academic-templates' },
-                { label: `${WORKFLOW_STAGES.length}-stage workflow`, path: '/research-lifecycle-workflow' }
+                { label: 'Publisher templates', path: '/academic-templates' }
               ].map((nav) => (
                 <button
                   key={nav.path}

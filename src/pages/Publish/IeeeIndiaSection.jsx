@@ -1,10 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { IEEE_INDIA } from '../../data/ieeeIndia.js';
 import { filterAndSortIeeeConferences } from '../../utils/dates.js';
+import { useDeadlines } from '../../hooks/useDeadlines.js';
 import IeeeConferenceCard from './IeeeConferenceCard.jsx';
 
 export default function IeeeIndiaSection() {
   const openConferences = filterAndSortIeeeConferences(IEEE_INDIA);
+  const { addDeadline } = useDeadlines();
 
   return (
     <section id="ieee-india" className="scroll-mt-24">
@@ -18,11 +21,25 @@ export default function IeeeIndiaSection() {
       <p className="mt-2 text-sm text-[var(--color-ink-soft)] leading-relaxed max-w-[70ch]">
         We list a conference only after we find it in IEEE conference search and match its name, dates, location and record number to the organizer's website. The date on each entry is when we last checked. An IEEE record number shows that IEEE lists the conference. It does not judge the quality of the conference or its organizers. Organizers often extend deadlines, so confirm on the official site before you submit.
       </p>
+      <p className="mt-2 text-sm text-[var(--color-ink-soft)] leading-relaxed max-w-[70ch]">
+        Not sure how to check a conference? Read{' '}
+        <Link
+          to="/guides/check-an-ieee-conference"
+          className="text-[var(--color-blue)] hover:underline py-2.5"
+        >
+          How to check an IEEE conference before you submit
+        </Link>
+        .
+      </p>
 
       {openConferences.length > 0 ? (
         <div className="mt-6 flex flex-col gap-4">
           {openConferences.map((conf) => (
-            <IeeeConferenceCard key={conf.id} conf={conf} />
+            <IeeeConferenceCard
+              key={conf.id}
+              conf={conf}
+              onTrackDeadline={addDeadline}
+            />
           ))}
         </div>
       ) : (

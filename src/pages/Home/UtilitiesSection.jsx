@@ -4,15 +4,15 @@ import { Link } from 'react-router-dom';
 export default function UtilitiesSection() {
   const utilities = [
     {
-      title: 'Boolean search builder',
+      title: 'Search string builder',
       description: 'Turn your keywords into search strings for PubMed, Scopus and Web of Science.',
-      path: '/research-lab-pico-builder',
+      path: '/utilities#search-string-builder',
       actionLabel: 'Open builder'
     },
     {
       title: 'Pre-submission checklist',
       description: '12 standard checks before you submit.',
-      path: '/research-lab-pico-builder',
+      path: '/utilities#pre-submission-checklist',
       actionLabel: 'Open checklist'
     }
   ];

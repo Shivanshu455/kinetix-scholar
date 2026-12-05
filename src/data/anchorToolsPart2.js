@@ -1,4 +1,4 @@
-// Anchor Tools - Part 2 (Categories 7-12: Citations, Data & Stats, Coding & ML, Visualization, Journal Finders, Datasets)
+// Anchor Tools - Part 2 (Categories 7-11: Citations, Data & Stats, Coding & ML, Visualization, Datasets)
 export const ANCHOR_TOOLS_PART2 = [
   // Citations & References
   {
@@ -76,16 +76,6 @@ export const ANCHOR_TOOLS_PART2 = [
     pricing: 'freemium'
   },
   {
-    id: 'cod-2',
-    name: 'Papers With Code',
-    category: 'Coding & ML',
-    url: 'https://paperswithcode.com',
-    desc: 'Open directory linking machine learning papers directly to their official GitHub repositories and SOTA leaderboards.',
-    stage: '08. Experiment',
-    baseScore: 9780,
-    pricing: 'free'
-  },
-  {
     id: 'cod-3',
     name: 'Hugging Face Hub',
     category: 'Coding & ML',
@@ -125,58 +115,6 @@ export const ANCHOR_TOOLS_PART2 = [
     desc: 'Scientifically validated colorblind-safe and print-friendly color palettes for cartography and multi-class plots.',
     stage: '10. Paper Writing',
     baseScore: 9360,
-    pricing: 'free'
-  },
-
-  // Journal & Conference Finders
-  {
-    id: 'jrn-1',
-    name: 'Elsevier Journal Finder',
-    category: 'Journal & Conference Finders',
-    url: 'https://journalfinder.elsevier.com',
-    desc: 'Paste your paper title and abstract to match against Scopus-indexed journals with CiteScore, Impact Factor, and review speed.',
-    stage: '12. Journal Selection',
-    baseScore: 9890,
-    pricing: 'free'
-  },
-  {
-    id: 'jrn-2',
-    name: 'Springer Nature Journal Suggester',
-    category: 'Journal & Conference Finders',
-    url: 'https://journalsuggester.springer.com',
-    desc: 'Semantic abstract matcher across 2,500+ Springer and Nature Portfolio journals with acceptance rate metrics.',
-    stage: '12. Journal Selection',
-    baseScore: 9720,
-    pricing: 'free'
-  },
-  {
-    id: 'jrn-3',
-    name: 'IEEE Publication Recommender',
-    category: 'Journal & Conference Finders',
-    url: 'https://publication-recommender.ieee.org',
-    desc: 'Matches engineering and computer science manuscripts with IEEE Transactions, Journals, and upcoming Conferences.',
-    stage: '12. Journal Selection',
-    baseScore: 9680,
-    pricing: 'free'
-  },
-  {
-    id: 'jrn-4',
-    name: 'DOAJ (Directory of Open Access Journals)',
-    category: 'Journal & Conference Finders',
-    url: 'https://doaj.org',
-    desc: 'Independent index of 20,000+ peer-reviewed open-access journals, including 13,000+ diamond OA journals with $0 APC fees.',
-    stage: '12. Journal Selection',
-    baseScore: 9640,
-    pricing: 'free'
-  },
-  {
-    id: 'jrn-5',
-    name: 'Scimago Journal & Country Rank (SJR)',
-    category: 'Journal & Conference Finders',
-    url: 'https://www.scimagojr.com',
-    desc: 'Public portal for checking Q1–Q4 journal quartiles, H-index metrics, and Scopus subject rankings.',
-    stage: '12. Journal Selection',
-    baseScore: 9760,
     pricing: 'free'
   },
 

@@ -1,19 +1,52 @@
 import React from 'react';
-import PageHeader from '../components/ui/PageHeader.jsx';
+import LegalPageLayout from '../components/ui/LegalPageLayout.jsx';
+import EmailLink from '../components/ui/EmailLink.jsx';
 
 export default function AiUsePolicy() {
   return (
-    <div className="flex-1 flex flex-col">
-      <PageHeader
-        title="AI-use policy"
-        description="We encourage transparent, ethical research practices; always review and comply with your target journal or institution's specific policies on AI-assisted writing and data analysis."
-        tint="white"
-      />
-      <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 py-8 text-sm text-[var(--color-ink-soft)] leading-relaxed space-y-4">
-        <p>
-          Always declare the use of AI tools in manuscripts according to the guidelines of COPE and your target journal.
-        </p>
-      </main>
-    </div>
+    <LegalPageLayout title="AI-use policy" showLastUpdated={true}>
+      <p>
+        AI can help with parts of research and writing, but it makes mistakes. This page explains the habits this site encourages and how the site itself uses AI.
+      </p>
+
+      <h2>If you use AI in your research or writing</h2>
+      <ol className="list-decimal pl-5 space-y-2">
+        <li>
+          Check every fact, number and citation an AI tool gives you against the original source. AI tools sometimes invent references.
+        </li>
+        <li>
+          Read your target journal's, conference's and university's rules on AI. Many require you to disclose AI use, and the author guidelines usually say how.
+        </li>
+        <li>
+          You are responsible for everything in your paper. Do not submit text you did not write or check, and never fabricate data or references.
+        </li>
+        <li>
+          Give credit for other people's words and ideas. Quote and cite, or rewrite the idea in your own words and still cite the source.
+        </li>
+        <li>
+          If you used AI for language editing or other help, say so in the way the venue asks.
+        </li>
+      </ol>
+
+      <h2>AI detectors</h2>
+      <p>
+        AI detection and similarity tools are not perfectly reliable and can flag honest work. Keep your drafts, notes and version history so you can show how you wrote your paper. This site does not offer tools to hide copied or AI-generated text, and no tool here predicts the result of any detector.
+      </p>
+
+      <h2>Prompts on this site</h2>
+      <p>
+        The prompts in the Prompt Vault are starting points. Read the output critically and adapt it to your own data and writing.
+      </p>
+
+      <h2>How this site uses AI</h2>
+      <p>
+        The code and text of this site were developed with the help of AI tools. The person who runs it reviews what is published, but mistakes are possible.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or corrections: <EmailLink subject="Kinetix Scholar: AI-use policy question" />.
+      </p>
+    </LegalPageLayout>
   );
 }

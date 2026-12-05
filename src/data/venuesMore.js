@@ -107,7 +107,7 @@ export const BEFORE_SUBMIT = [
   },
   {
     name: 'Pre-submission checklist',
-    url: '/research-lab-pico-builder',
+    url: '/utilities#pre-submission-checklist',
     desc: 'Standard checks for figures, references, and disclosure before you submit.'
   },
   {
