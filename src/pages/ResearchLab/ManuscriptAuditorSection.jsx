@@ -52,7 +52,7 @@ export default function ManuscriptAuditorSection({
           <button
             type="button"
             onClick={handleCopyChecklist}
-            className="px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer min-h-[44px]"
+            className="px-3.5 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer min-h-[44px]"
           >
             {copiedChecklist ? 'Copied checklist' : 'Copy checklist'}
           </button>
@@ -60,7 +60,7 @@ export default function ManuscriptAuditorSection({
             type="button"
             onClick={onClearAudit}
             disabled={validCheckedIds.length === 0}
-            className="px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+            className="px-3.5 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
           >
             Clear
           </button>
@@ -88,7 +88,7 @@ export default function ManuscriptAuditorSection({
                 <Square className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-ink-soft)]" />
               )}
               <div className="space-y-1">
-                <div className="text-xs font-medium text-[var(--color-ink-soft)]">
+                <div className="text-sm font-medium text-[var(--color-ink-soft)]">
                   {item.category}
                 </div>
                 <p className="text-sm leading-relaxed">{item.label}</p>
@@ -98,7 +98,7 @@ export default function ManuscriptAuditorSection({
         })}
       </div>
 
-      <p className="text-xs text-[var(--color-ink-soft)] leading-relaxed">
+      <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">
         Limits and rules differ by journal. Check the author guidelines of your{' '}
         <Link to="/conferences-and-journals" className="text-[var(--color-blue)] hover:underline font-medium">
           target journal

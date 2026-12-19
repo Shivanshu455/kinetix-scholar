@@ -46,7 +46,7 @@ export default function GuideDetail() {
   return (
     <div className="flex-1 flex flex-col">
       <PageHeader title={guide.title} tint="blue">
-        <p className="text-xs text-[var(--color-ink-soft)]">
+        <p className="text-sm text-[var(--color-ink-soft)]">
           Last updated: {guide.updated}
         </p>
       </PageHeader>

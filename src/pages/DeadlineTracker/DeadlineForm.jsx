@@ -82,7 +82,7 @@ export default function DeadlineForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {FIELD_DEFS.map((f) => (
           <div key={f.key}>
-            <label htmlFor={f.id} className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+            <label htmlFor={f.id} className="block text-sm font-medium text-[var(--color-ink)] mb-1">
               {f.label}
             </label>
             <input
@@ -94,13 +94,13 @@ export default function DeadlineForm({
               placeholder={f.placeholder}
               className="w-full min-h-[44px] px-3 py-2 rounded-[6px] text-sm border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
-            {errors[f.key] && <p className="text-xs text-[var(--color-coral-ink)] mt-1">{errors[f.key]}</p>}
+            {errors[f.key] && <p className="text-sm text-[var(--color-coral-ink)] mt-1">{errors[f.key]}</p>}
           </div>
         ))}
       </div>
 
       {disabledAdd && (
-        <p className="text-xs text-[var(--color-amber-ink)]">
+        <p className="text-sm text-[var(--color-amber-ink)]">
           You have reached the limit of 100 deadlines.
         </p>
       )}
@@ -109,7 +109,7 @@ export default function DeadlineForm({
         <button
           type="submit"
           disabled={disabledAdd}
-          className="min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="min-h-[44px] px-4 py-2 rounded-[6px] text-sm font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {editingEntry ? 'Save changes' : 'Add deadline'}
         </button>
@@ -118,7 +118,7 @@ export default function DeadlineForm({
           <button
             type="button"
             onClick={onCancelEdit}
-            className="min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
           >
             Cancel
           </button>

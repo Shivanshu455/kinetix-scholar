@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { PROMPT_STAGES, ACADEMIC_PROMPTS } from '../data/prompts.js';
 import PromptCard from '../components/PromptCard.jsx';
@@ -19,6 +20,7 @@ export default function Prompts() {
       ...p,
       compiledPrompt: p.promptTemplate
         .replace(/\{\{DOMAIN\}\}/g, promptDomain || 'Computer Science & AI')
+        .replace(/\{\{FIELD\}\}/g, promptDomain || 'Computer Science & AI')
         .replace(/\{\{VENUE\}\}/g, promptVenue || 'IEEE / Springer / Scopus Journal')
         .replace(/\{\{LEVEL\}\}/g, promptLevel || 'Student Researcher')
     }));
@@ -42,47 +44,62 @@ export default function Prompts() {
         tint="amber"
       />
       <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 py-8 space-y-6">
-        <div className="p-4 rounded-[6px] border border-[var(--color-line)] bg-white text-sm text-[var(--color-ink)]">
-          Note: AI outputs can contain errors. Check every fact and citation against original sources, and follow your target journal's policy on AI assistance.
+        <div className="p-4 rounded-[6px] border border-[var(--color-line)] bg-white text-sm text-[var(--color-ink)] space-y-2">
+          <p>
+            Note: AI outputs can contain errors. Check every fact and citation against original sources, and follow your target journal's policy on AI assistance.
+          </p>
+          <p>
+            New to paraphrasing? Read{' '}
+            <Link
+              to="/guides/how-to-paraphrase-quote-and-cite"
+              className="text-[var(--color-blue)] hover:underline py-2.5"
+            >
+              How to paraphrase, quote and cite
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="p-5 rounded-[6px] border border-[var(--color-line)] bg-white grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
+            <label htmlFor="prompt-domain" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               1. Research field
             </label>
             <input
+              id="prompt-domain"
               type="text"
               value={promptDomain}
               onChange={(e) => setPromptDomain(e.target.value)}
               placeholder="e.g., Computer Science, Cybersecurity, Healthcare AI, Civil Eng..."
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs border border-[var(--color-line)] bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)] focus:outline-none focus:border-[var(--color-blue)]"
+              className="w-full px-3.5 py-2 rounded-[6px] text-sm border border-[var(--color-line)] bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
+            <label htmlFor="prompt-venue" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               2. Target journal or conference
             </label>
             <input
+              id="prompt-venue"
               type="text"
               value={promptVenue}
               onChange={(e) => setPromptVenue(e.target.value)}
               placeholder="e.g., IEEE Conference, Springer Nature, Elsevier Q1/Q2..."
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs border border-[var(--color-line)] bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)] focus:outline-none focus:border-[var(--color-blue)]"
+              className="w-full px-3.5 py-2 rounded-[6px] text-sm border border-[var(--color-line)] bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
+            <label htmlFor="prompt-level" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               3. Academic level
             </label>
             <input
+              id="prompt-level"
               type="text"
               value={promptLevel}
               onChange={(e) => setPromptLevel(e.target.value)}
               placeholder="e.g., Final Year B.Tech, Master's, PhD Scholar..."
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs border border-[var(--color-line)] bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)] focus:outline-none focus:border-[var(--color-blue)]"
+              className="w-full px-3.5 py-2 rounded-[6px] text-sm border border-[var(--color-line)] bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
         </div>
@@ -93,7 +110,7 @@ export default function Prompts() {
               key={stg}
               type="button"
               onClick={() => setSelectedPromptStage(stg)}
-              className={`px-3 py-1.5 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer min-h-[44px] ${
+              className={`px-3 py-1.5 rounded-[6px] text-sm font-medium border transition-colors cursor-pointer min-h-[44px] ${
                 selectedPromptStage === stg
                   ? 'bg-[var(--color-navy)] text-white border-[var(--color-navy)]'
                   : 'bg-white text-[var(--color-ink)] border-[var(--color-line)] hover:border-[#b8b5ad]'

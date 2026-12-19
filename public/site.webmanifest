@@ -1,0 +1,13 @@
+{
+  "name": "Kinetix Scholar",
+  "short_name": "Kinetix",
+  "description": "Templates, tools and deadlines for getting a paper ready to submit.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf9f6",
+  "theme_color": "#14274e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

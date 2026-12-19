@@ -20,13 +20,13 @@ export default function PromptCard({ prm, isCopied, onCopy }) {
           {prm.goal}
         </p>
 
-        <div className="p-4 rounded-[6px] border border-[#e4e2dc] bg-[#f5f4f0] font-mono text-xs text-[#1a1a1a] leading-relaxed whitespace-pre-wrap max-h-60 overflow-y-auto">
+        <div className="p-4 rounded-[6px] border border-[#e4e2dc] bg-[#f5f4f0] font-mono text-sm text-[#1a1a1a] leading-relaxed whitespace-pre-wrap max-h-60 overflow-y-auto">
           {prm.compiledPrompt}
         </div>
       </div>
 
       <div className="pt-3 border-t border-[#e4e2dc] flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs text-[#5c5c5c]">
+        <span className="text-sm text-[#5c5c5c]">
           Recommended AI model:{' '}
           <strong className="font-medium text-[#1a1a1a]">{prm.recommendedAi}</strong>
         </span>
@@ -35,7 +35,7 @@ export default function PromptCard({ prm, isCopied, onCopy }) {
           type="button"
           onClick={() => onCopy?.(prm.id, prm.compiledPrompt)}
           variant={isCopied ? 'secondary' : 'primary'}
-          className="text-xs px-4 py-2 min-h-[44px]"
+          className="text-sm px-4 py-2 min-h-[44px]"
         >
           {isCopied ? (
             <Check className="w-3.5 h-3.5 text-[#1f4e9c]" />

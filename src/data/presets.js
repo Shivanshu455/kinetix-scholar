@@ -8,7 +8,7 @@ export const STACK_ARCHITECT_PRESETS = [
     gradient: 'from-indigo-500 via-violet-500 to-cyan-500',
     architecture: [
       { stage: '01. Literature & Gap', toolName: 'Semantic Scholar', reason: 'Identify high-velocity citations and baseline TLDRs.' },
-      { stage: '02. Citation Graph', toolName: 'Connected Papers', reason: 'Confirm zero missed foundational or derivative studies.' },
+      { stage: '02. Citation Graph', toolName: 'Connected Papers', reason: 'Check for foundational or follow-up studies you may have missed.' },
       { stage: '03. Reproducible Code', toolName: 'Google Colaboratory (Colab)', reason: 'Execute PyTorch/Python benchmarks with cloud GPUs.' },
       { stage: '04. Statistical Rigor', toolName: 'JASP Statistical Software', reason: 'Run frequentist/Bayesian significance and effect-size tests.' },
       { stage: '05. Vector Figures', toolName: 'Draw.io (diagrams.net)', reason: 'Export 600-DPI vector SVG/PDF system architectures.' },

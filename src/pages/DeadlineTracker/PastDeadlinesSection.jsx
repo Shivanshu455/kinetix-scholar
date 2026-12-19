@@ -24,13 +24,13 @@ export default function PastDeadlinesSection({
           <button
             type="button"
             onClick={() => setConfirmClearPast(true)}
-            className="min-h-[44px] px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
           >
             Clear past deadlines
           </button>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[var(--color-ink)]">
+            <span className="text-sm font-medium text-[var(--color-ink)]">
               Clear past deadlines?
             </span>
             <button
@@ -42,14 +42,14 @@ export default function PastDeadlinesSection({
                 });
                 setConfirmClearPast(false);
               }}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium bg-[var(--color-coral-tint)] text-[var(--color-coral-ink)] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium bg-[var(--color-coral-tint)] text-[var(--color-coral-ink)] cursor-pointer"
             >
               Yes
             </button>
             <button
               type="button"
               onClick={() => setConfirmClearPast(false)}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] cursor-pointer"
             >
               No
             </button>

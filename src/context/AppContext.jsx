@@ -4,7 +4,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js';
 const AppContext = createContext();
 
 export function AppProvider({ children }) {
-  const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [inspectTool, setInspectTool] = useState(null);
   const [inspectTemplate, setInspectTemplate] = useState(null);
 
@@ -28,8 +27,6 @@ export function AppProvider({ children }) {
     <AppContext.Provider
       value={{
         isDark: false,
-        showCommandPalette,
-        setShowCommandPalette,
         inspectTool,
         setInspectTool,
         inspectTemplate,

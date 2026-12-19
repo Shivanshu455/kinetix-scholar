@@ -73,7 +73,7 @@ export default function CsvToLatex() {
       <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 py-8 space-y-6">
         <div className="space-y-2.5">
           <label htmlFor="csv-input" className="block text-sm font-medium text-[var(--color-ink)]">Your table</label>
-          <p className="text-xs text-[var(--color-ink-soft)]">Copy cells in Excel or Google Sheets and paste them here.</p>
+          <p className="text-sm text-[var(--color-ink-soft)]">Copy cells in Excel or Google Sheets and paste them here.</p>
           <textarea
             id="csv-input"
             rows={10}

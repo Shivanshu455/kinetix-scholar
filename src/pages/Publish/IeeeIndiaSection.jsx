@@ -67,7 +67,7 @@ export default function IeeeIndiaSection() {
           <li>Read the paper deadline on the organizer's website, not on a listing site.</li>
           <li>Be careful with conferences that contact you by email without you asking.</li>
         </ol>
-        <p className="text-xs text-[var(--color-ink-soft)] pt-1">
+        <p className="text-sm text-[var(--color-ink-soft)] pt-1">
           More checks are in the{' '}
           <a href="#check-a-venue" className="text-[var(--color-blue)] hover:underline">
             Check a venue section below

@@ -1,84 +1,21 @@
 # Kinetix Scholar
-> https://kinetix-scholar.vercel.app/
-
-## Summary
-
-Kinetix Scholar is a free, no-login, no-backend research hub for students,
-academics, and independent researchers. It provides curated directories of
-real AI-assisted research tools, direct links to official publisher LaTeX
-and Word templates, copy-ready academic writing prompts, an interactive
-search string builder, and a pre-submission checklist.
-
-No registration required. No data is collected. All tool links point to
-third-party services; Kinetix Scholar does not host or operate any of them.
-
----
-
-## Routes
-
-### / — Homepage
-Overview of the site, featured tools, goal-based tool recommendations
-(original paper, systematic review, PhD thesis, patent, book chapter),
-and a rotating Scientific Discovery Chronicle panel.
-
-### /ai-research-tools — AI Research Tools Directory
-A curated, hand-written directory of real research tools organised into
-11 categories: Literature Discovery, Literature Mapping, Systematic Review,
-PDF & Paper Analysis, Academic Writing, Thesis & Patents, Citations &
-References, Data & Statistics, Coding & ML, Visualization & Diagrams,
-and Datasets & Repositories.
-Includes keyword search, category filter, usage-ranked sorting
-(localStorage), and bookmark/save functionality.
-
-### /academic-templates — Academic Templates Hub
-Direct links to official Overleaf and publisher download pages for
-peer-reviewed manuscript templates: IEEE Conference (IEEEtran), IEEE
-Transactions, ACM Primary Article, Springer Nature (sn-jnl), Springer LNCS,
-Elsevier CAS, PRISMA 2020 Systematic Review, ACM Computing Surveys /
-IEEE COMST Comprehensive Survey, General Narrative Review, Springer Book
-Chapter (svmult), Elsevier Book Chapter, Universal PhD/Masters Thesis, and
-USPTO/WIPO Patent Specification. Each entry lists the publisher, format
-badges, and the required manuscript sections.
-
-### /academic-prompt-vault — Academic Prompt Vault
-Copy-ready prompt templates for use with any AI assistant (ChatGPT, Claude,
-Perplexity, Google NotebookLM, etc.). Organised across six workflow stages:
-(1) Topic & Free Dataset Finder, (2) Gap & Literature Synthesis,
-(3) Experiment & Code Generation, (4) Section-by-Section Paper Drafting,
-(5) Paraphrasing & Source Synthesis, (6) Reviewer Response & Polish.
-Prompts include fill-in placeholders (domain, venue, level). Users supply
-their own AI tool; Kinetix Scholar does not operate any AI service.
-
-### /utilities - Utilities
-Browser-based utilities:
-- Search string builder: generates formatted search strings for PubMed, Scopus,
-  and Web of Science from Topic concepts or PICO terms with an optional start year.
-- Pre-submission checklist: a 12-item checklist stored in localStorage.
-- Deadline tracker (/utilities/deadline-tracker): track paper and conference
-  deadlines in browser localStorage, download iCalendar (.ics) reminders, and
-  export or restore JSON backups.
-- BibTeX cleaner (/utilities/bibtex-cleaner): clean .bib files in your browser
-  by removing duplicates and empty fields, protecting acronyms in titles,
-  normalizing delimiters, and optionally renaming or sorting keys.
-- Word and character counter (/utilities/word-counter): count words,
-  characters, sentences, and paragraphs in your browser and check text against
-  a word limit or range.
-- CSV to LaTeX table (/utilities/csv-to-latex): paste Excel or CSV tables to
-  generate LaTeX table code in your browser with booktabs formatting, escaping,
-  rounding, and bold best-value highlighting.
-Also includes software stack presets showing recommended tools at each stage.
-
-### /guides - Guides
-Short guides for getting a paper ready to submit:
-- How to check an IEEE conference before you submit (/guides/check-an-ieee-conference):
-  eight checks to run before sending a paper or paying a fee to a conference
-  that uses the IEEE name.
-
----
-
-## What this site is not
-
-- Not an AI service. No language model runs on this site.
-- Not a plagiarism checker or AI-detection bypass tool.
-- Not affiliated with IEEE, Springer, Elsevier, ACM, or any publisher.
-- Not a data broker. No accounts, no tracking beyond anonymous localStorage.
+> A free website for students and early-career researchers who are getting a paper ready to submit. No accounts and no ads. Every link goes to the official site.
+Run by Undefeated Coder, an independent developer. Not affiliated with IEEE, ACM, Springer, Elsevier or any listed tool, publisher or conference.
+## Pages
+- Home (/): search and a list of stages from choosing a topic to submitting.
+- Tools (/ai-research-tools): a directory of research software grouped by category, with links to the official sites and a price label (free, freemium, paid or not checked).
+- Templates (/academic-templates): links to official publisher templates and Overleaf versions.
+- Prompt vault (/academic-prompt-vault): starting prompts for research and writing tasks, to be checked and adapted by the user.
+- Publish (/conferences-and-journals): a hand-checked list of IEEE conferences in India with location and deadline, well-known conferences and journals, and ways to check a venue.
+- Utilities (/utilities): tools that run in the browser: search string builder, pre-submission checklist, deadline tracker with calendar export, BibTeX cleaner, CSV to LaTeX converter and word counter.
+- Deadline tracker (/utilities/deadline-tracker): track paper and conference deadlines in the browser and download them as a calendar file.
+- BibTeX cleaner (/utilities/bibtex-cleaner): remove duplicates and empty fields from a BibTeX file and protect capitals in titles.
+- CSV to LaTeX (/utilities/csv-to-latex): turn a table from Excel or a CSV file into LaTeX code.
+- Word counter (/utilities/word-counter): count words and characters and check a text against a limit.
+- Guides (/guides): short guides, including how to check an IEEE conference (/guides/check-an-ieee-conference) and how to paraphrase, quote and cite (/guides/how-to-paraphrase-quote-and-cite).
+- How to paraphrase, quote and cite (/guides/how-to-paraphrase-quote-and-cite): guidance on quoting, paraphrasing and citing sources honestly.
+- About (/about), Privacy (/privacy), Terms (/terms) and AI-use policy (/ai-use-policy).
+## Notes
+- Deadlines and prices change. Each conference entry shows the date it was last checked.
+- Nothing typed into the utilities is uploaded. Saved items stay in the visitor's browser.
+- This site is not a plagiarism checker or an AI detector, and it does not offer tools to hide copied or AI-generated text.

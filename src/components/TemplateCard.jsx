@@ -29,7 +29,7 @@ export default function TemplateCard({ tpl, onInspect }) {
           <button
             type="button"
             onClick={() => onInspect(tpl)}
-            className="text-xs text-[#5c5c5c] hover:text-[#1a1a1a] hover:underline cursor-pointer min-h-[44px] inline-flex items-center"
+            className="text-sm text-[#5c5c5c] hover:text-[#1a1a1a] hover:underline cursor-pointer min-h-[44px] inline-flex items-center"
           >
             View template outline
           </button>
@@ -44,7 +44,7 @@ export default function TemplateCard({ tpl, onInspect }) {
             target="_blank"
             rel="noopener noreferrer"
             variant="secondary"
-            className="text-xs px-3 py-1.5 min-h-[44px]"
+            className="text-sm px-3 py-1.5 min-h-[44px]"
           >
             <span>Overleaf LaTeX</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -56,7 +56,7 @@ export default function TemplateCard({ tpl, onInspect }) {
             target="_blank"
             rel="noopener noreferrer"
             variant="primary"
-            className="text-xs px-3 py-1.5 min-h-[44px]"
+            className="text-sm px-3 py-1.5 min-h-[44px]"
           >
             <span>Download from publisher</span>
             <ExternalLink className="w-3.5 h-3.5" />

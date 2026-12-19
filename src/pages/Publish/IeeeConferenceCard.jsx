@@ -45,26 +45,26 @@ export default function IeeeConferenceCard({ conf, onTrackDeadline }) {
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
             <div>
-              <dt className="text-xs text-[var(--color-ink-soft)]">Location</dt>
+              <dt className="text-sm text-[var(--color-ink-soft)]">Location</dt>
               <dd className="text-[var(--color-ink)] mt-0.5">{conf.city}, {conf.state}</dd>
             </div>
             <div>
-              <dt className="text-xs text-[var(--color-ink-soft)]">Conference dates</dt>
+              <dt className="text-sm text-[var(--color-ink-soft)]">Conference dates</dt>
               <dd className="text-[var(--color-ink)] mt-0.5">{datesText}</dd>
             </div>
             <div>
-              <dt className="text-xs text-[var(--color-ink-soft)]">IEEE record number</dt>
+              <dt className="text-sm text-[var(--color-ink-soft)]">IEEE record number</dt>
               <dd className="text-[var(--color-ink)] mt-0.5">{recordText}</dd>
             </div>
             {conf.sponsorship && (
               <div>
-                <dt className="text-xs text-[var(--color-ink-soft)]">Sponsorship</dt>
+                <dt className="text-sm text-[var(--color-ink-soft)]">Sponsorship</dt>
                 <dd className="text-[var(--color-ink)] mt-0.5">{conf.sponsorship}</dd>
               </div>
             )}
             {conf.mode && (
               <div>
-                <dt className="text-xs text-[var(--color-ink-soft)]">Format</dt>
+                <dt className="text-sm text-[var(--color-ink-soft)]">Format</dt>
                 <dd className="text-[var(--color-ink)] mt-0.5">{conf.mode}</dd>
               </div>
             )}
@@ -77,20 +77,20 @@ export default function IeeeConferenceCard({ conf, onTrackDeadline }) {
           <button
             type="button"
             onClick={handleTrackClick}
-            className="min-h-[44px] px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-blue)] bg-white text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-blue)] bg-white text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] cursor-pointer"
           >
             Track this deadline
           </button>
 
           <div className="flex flex-wrap items-center gap-4">
             {checkedText && (
-              <span className="text-xs text-[var(--color-ink-soft)]">{checkedText}</span>
+              <span className="text-sm text-[var(--color-ink-soft)]">{checkedText}</span>
             )}
             <a
               href={conf.officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-blue)] hover:underline"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-blue)] hover:underline"
             >
               <span>Open official site</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -98,7 +98,7 @@ export default function IeeeConferenceCard({ conf, onTrackDeadline }) {
           </div>
         </div>
 
-        <div aria-live="polite" className="text-xs text-[var(--color-ink-soft)]">
+        <div aria-live="polite" className="text-sm text-[var(--color-ink-soft)]">
           {trackStatus === 'added' && (
             <>
               Added to your tracker.{' '}

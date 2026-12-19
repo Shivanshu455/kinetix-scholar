@@ -86,7 +86,7 @@ export default function StageListSection() {
             >
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="w-8 h-8 rounded-full bg-[var(--color-navy)] text-white flex items-center justify-center text-xs font-semibold shrink-0">
+                  <span className="w-8 h-8 rounded-full bg-[var(--color-navy)] text-white flex items-center justify-center text-sm font-semibold shrink-0">
                     {stage.number}
                   </span>
                   <h3 className="font-serif text-lg font-bold text-[var(--color-ink)]">
@@ -103,7 +103,7 @@ export default function StageListSection() {
                   <Link
                     key={link.label}
                     to={link.path}
-                    className="min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-xs font-medium inline-flex items-center transition-colors"
+                    className="min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-sm font-medium inline-flex items-center transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -114,7 +114,7 @@ export default function StageListSection() {
         </div>
 
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs text-[var(--color-ink-soft)]">
+          <p className="text-sm text-[var(--color-ink-soft)]">
             {countsText}
           </p>
           <Link

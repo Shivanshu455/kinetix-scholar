@@ -67,7 +67,7 @@ export default function ToolCard({ tool, isSaved, onToggleSave }) {
               {tool.name}
             </h3>
             <div className="mt-1">
-              <span className={`text-[12px] font-medium px-2 py-0.5 rounded-[4px] inline-block max-w-full truncate ${categoryChipClass}`}>
+              <span className={`text-sm font-medium px-2 py-0.5 rounded-[4px] inline-block max-w-full truncate ${categoryChipClass}`}>
                 {tool.category}
               </span>
             </div>
@@ -97,14 +97,14 @@ export default function ToolCard({ tool, isSaved, onToggleSave }) {
 
       {/* Footer pinned to bottom */}
       <div className="mt-4 pt-3 border-t border-[var(--color-line)] flex items-center justify-between gap-2">
-        <span className={`text-xs font-medium px-2 py-0.5 rounded-[4px] ${priceChip.className}`}>
+        <span className={`text-sm font-medium px-2 py-0.5 rounded-[4px] ${priceChip.className}`}>
           {priceChip.label}
         </span>
         <a
           href={tool.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-blue)] hover:underline"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-blue)] hover:underline"
         >
           <span>Open tool</span>
           <ExternalLink className="w-3.5 h-3.5" />

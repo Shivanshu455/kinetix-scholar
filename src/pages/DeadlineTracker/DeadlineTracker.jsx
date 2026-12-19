@@ -56,7 +56,7 @@ export default function DeadlineTracker() {
 
       <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 py-8 space-y-8">
         {storageBlocked && (
-          <p className="text-xs text-[var(--color-amber-ink)] bg-[var(--color-amber-tint)] px-3.5 py-2.5 rounded-[6px]">
+          <p className="text-sm text-[var(--color-amber-ink)] bg-[var(--color-amber-tint)] px-3.5 py-2.5 rounded-[6px]">
             Your browser is blocking storage, so deadlines will be lost when you close this page.
           </p>
         )}

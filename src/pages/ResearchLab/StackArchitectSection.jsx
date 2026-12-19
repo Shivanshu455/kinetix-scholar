@@ -36,7 +36,7 @@ export default function StackArchitectSection() {
               key={preset.id}
               type="button"
               onClick={() => setSelectedStackPresetId(preset.id)}
-              className={`px-3 py-2 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer min-h-[44px] ${
+              className={`px-3 py-2 rounded-[6px] text-sm font-medium border transition-colors cursor-pointer min-h-[44px] ${
                 selectedStackPresetId === preset.id
                   ? 'bg-[var(--color-navy)] text-white border-[var(--color-navy)]'
                   : 'bg-[var(--color-surface)] text-[var(--color-ink)] border-[var(--color-line)] hover:border-[#b8b5ad]'
@@ -54,7 +54,7 @@ export default function StackArchitectSection() {
             <h3 className="font-serif text-lg font-bold text-[var(--color-ink)]">
               {activeStackPreset.label}
             </h3>
-            <p className="text-xs mt-1 text-[var(--color-ink-soft)]">
+            <p className="text-sm mt-1 text-[var(--color-ink-soft)]">
               Field: {activeStackPreset.field}. Estimated timeline: {activeStackPreset.duration}.
             </p>
           </div>
@@ -67,7 +67,7 @@ export default function StackArchitectSection() {
               );
               if (tpl) setInspectTemplate(tpl);
             }}
-            className="px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-blue)] hover:border-[#b8b5ad] cursor-pointer min-h-[44px]"
+            className="px-3.5 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-blue)] hover:border-[#b8b5ad] cursor-pointer min-h-[44px]"
           >
             View template for this stack
           </button>
@@ -84,22 +84,22 @@ export default function StackArchitectSection() {
                 className="p-4 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-page)] flex flex-col justify-between gap-3"
               >
                 <div>
-                  <span className="text-xs font-mono font-medium text-[var(--color-ink-soft)]">
+                  <span className="text-sm font-mono font-medium text-[var(--color-ink-soft)]">
                     {step.stage}
                   </span>
                   <div className="text-sm font-semibold mt-1 text-[var(--color-ink)]">
                     {step.toolName}
                   </div>
-                  <p className="text-xs mt-1 leading-relaxed text-[var(--color-ink-soft)]">
+                  <p className="text-sm mt-1 leading-relaxed text-[var(--color-ink-soft)]">
                     {step.reason}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-[var(--color-line)] flex items-center justify-between">
+                <div className="pt-2 border-t border-[var(--color-line)] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => navigate(`/ai-research-tools?q=${encodeURIComponent(step.toolName)}`)}
-                    className="text-xs font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center text-sm font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] cursor-pointer"
                   >
                     Find in directory
                   </button>
@@ -108,10 +108,10 @@ export default function StackArchitectSection() {
                       href={matchedTool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-blue)] hover:text-[var(--color-blue-hover)] hover:underline"
+                      className="min-h-[44px] inline-flex items-center gap-1 text-sm font-medium text-[var(--color-blue)] hover:text-[var(--color-blue-hover)] hover:underline"
                     >
                       <span>Open tool</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>

@@ -14,7 +14,7 @@ export default function NotFound() {
       <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 py-12">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white transition-colors min-h-[44px]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] text-sm font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white transition-colors min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to home</span>

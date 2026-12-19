@@ -51,7 +51,7 @@ export default function Publish() {
         description="Established conferences and journals with links to their official sites. Check there for the current details, and ask your supervisor which venues suit your level and field. Many of these are hard to get into."
         tint="coral"
       >
-        <p className="text-xs text-[var(--color-ink-soft)]">
+        <p className="text-sm text-[var(--color-ink-soft)]">
           Spotted a wrong date or a missing conference?{' '}
           <EmailLink subject="Kinetix Scholar: conference correction or suggestion">Email us</EmailLink>.
         </p>
@@ -60,7 +60,7 @@ export default function Publish() {
             <a
               key={link.href}
               href={link.href}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors min-h-[44px] inline-flex items-center ${link.className}`}
+              className={`px-3 py-1 rounded-full text-sm font-medium transition-colors min-h-[44px] inline-flex items-center ${link.className}`}
             >
               {link.label}
             </a>

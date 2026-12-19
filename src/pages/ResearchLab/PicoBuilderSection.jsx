@@ -119,7 +119,7 @@ export default function PicoBuilderSection() {
             <button
               type="button"
               onClick={() => setMode('topic')}
-              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium cursor-pointer min-h-[36px] ${
+              className={`px-3 py-1.5 rounded-[4px] text-sm font-medium cursor-pointer min-h-[44px] ${
                 mode === 'topic'
                   ? 'bg-[var(--color-navy)] text-white'
                   : 'text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]'
@@ -130,7 +130,7 @@ export default function PicoBuilderSection() {
             <button
               type="button"
               onClick={() => setMode('pico')}
-              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium cursor-pointer min-h-[36px] ${
+              className={`px-3 py-1.5 rounded-[4px] text-sm font-medium cursor-pointer min-h-[44px] ${
                 mode === 'pico'
                   ? 'bg-[var(--color-navy)] text-white'
                   : 'text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]'
@@ -141,7 +141,7 @@ export default function PicoBuilderSection() {
           </div>
 
           <div>
-            <label htmlFor="builder-c1" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+            <label htmlFor="builder-c1" className="block text-sm font-medium text-[var(--color-ink)] mb-1">
               {labels.first}
             </label>
             <input
@@ -149,12 +149,12 @@ export default function PicoBuilderSection() {
               type="text"
               value={concept1}
               onChange={(e) => setConcept1(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
+              className="w-full px-3.5 py-2 rounded-[6px] text-sm font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div>
-            <label htmlFor="builder-c2" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+            <label htmlFor="builder-c2" className="block text-sm font-medium text-[var(--color-ink)] mb-1">
               {labels.second}
             </label>
             <input
@@ -162,12 +162,12 @@ export default function PicoBuilderSection() {
               type="text"
               value={concept2}
               onChange={(e) => setConcept2(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
+              className="w-full px-3.5 py-2 rounded-[6px] text-sm font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div>
-            <label htmlFor="builder-c3" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+            <label htmlFor="builder-c3" className="block text-sm font-medium text-[var(--color-ink)] mb-1">
               {labels.third}
             </label>
             <input
@@ -175,13 +175,13 @@ export default function PicoBuilderSection() {
               type="text"
               value={concept3}
               onChange={(e) => setConcept3(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
+              className="w-full px-3.5 py-2 rounded-[6px] text-sm font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="builder-exclude" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+              <label htmlFor="builder-exclude" className="block text-sm font-medium text-[var(--color-ink)] mb-1">
                 {labels.exclude}
               </label>
               <input
@@ -189,12 +189,12 @@ export default function PicoBuilderSection() {
                 type="text"
                 value={excludeTerms}
                 onChange={(e) => setExcludeTerms(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
+                className="w-full px-3.5 py-2 rounded-[6px] text-sm font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
               />
             </div>
 
             <div>
-              <label htmlFor="builder-year" className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+              <label htmlFor="builder-year" className="block text-sm font-medium text-[var(--color-ink)] mb-1">
                 Published from year
               </label>
               <input
@@ -205,7 +205,7 @@ export default function PicoBuilderSection() {
                 placeholder="Optional"
                 value={yearStart}
                 onChange={(e) => setYearStart(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-[6px] text-xs font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
+                className="w-full px-3.5 py-2 rounded-[6px] text-sm font-mono border border-[var(--color-line)] bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-blue)]"
               />
             </div>
           </div>
@@ -215,7 +215,7 @@ export default function PicoBuilderSection() {
               href={synthesizedQueries.scholarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-sm font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white min-h-[44px]"
             >
               <span>Search on Google Scholar</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -224,7 +224,7 @@ export default function PicoBuilderSection() {
               href={synthesizedQueries.semanticUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white hover:bg-[var(--color-page)] text-[var(--color-ink)] min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white hover:bg-[var(--color-page)] text-[var(--color-ink)] min-h-[44px]"
             >
               <span>Search on Semantic Scholar</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ export default function PicoBuilderSection() {
               className="p-4 rounded-[6px] border border-[var(--color-line)] bg-[var(--color-page)]"
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-semibold text-[var(--color-ink)]">{db.title}</span>
+                <span className="text-sm font-semibold text-[var(--color-ink)]">{db.title}</span>
                 <button
                   type="button"
                   disabled={!db.code}
@@ -257,18 +257,18 @@ export default function PicoBuilderSection() {
                       // Ignore clipboard errors
                     }
                   }}
-                  className="px-3 py-1 rounded-[4px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[32px]"
+                  className="px-3 py-2 rounded-[4px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
                 >
                   {copiedQueryType === db.id ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <pre className="text-xs font-mono text-[var(--color-ink)] whitespace-pre-wrap break-words leading-relaxed">
+              <pre className="text-sm font-mono text-[var(--color-ink)] whitespace-pre-wrap break-words leading-relaxed">
                 {db.code || 'Enter terms on the left to generate a search string.'}
               </pre>
             </div>
           ))}
 
-          <p className="text-xs text-[var(--color-ink-soft)] pt-1 leading-relaxed">
+          <p className="text-sm text-[var(--color-ink-soft)] pt-1 leading-relaxed">
             Check each database's search syntax before relying on a string. Field codes and wildcards differ between databases.
           </p>
         </div>

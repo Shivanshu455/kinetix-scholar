@@ -31,7 +31,7 @@ export default function ColumnSettingsPanel({ rows, hasHeader, align, best, onAl
           <div key={col.index} className="rounded-[6px] border border-[var(--color-line)] bg-[var(--color-page)] p-3 space-y-2.5">
             <p className="text-sm font-medium text-[var(--color-ink)]">{col.name}</p>
             <div>
-              <label htmlFor={`m-align-${col.index}`} className="block text-xs text-[var(--color-ink-soft)] mb-1">Alignment</label>
+              <label htmlFor={`m-align-${col.index}`} className="block text-sm text-[var(--color-ink-soft)] mb-1">Alignment</label>
               <select id={`m-align-${col.index}`} value={col.alignVal} onChange={(e) => onAlignChange(col.index, e.target.value)} className={selectClass}>
                 <option value="auto">Auto</option>
                 <option value="l">Left</option>
@@ -40,7 +40,7 @@ export default function ColumnSettingsPanel({ rows, hasHeader, align, best, onAl
               </select>
             </div>
             <div>
-              <label htmlFor={`m-best-${col.index}`} className="block text-xs text-[var(--color-ink-soft)] mb-1">Bold the best value</label>
+              <label htmlFor={`m-best-${col.index}`} className="block text-sm text-[var(--color-ink-soft)] mb-1">Bold the best value</label>
               <select
                 id={`m-best-${col.index}`}
                 value={col.bestVal}
@@ -53,7 +53,7 @@ export default function ColumnSettingsPanel({ rows, hasHeader, align, best, onAl
                 <option value="max">Highest</option>
                 <option value="min">Lowest</option>
               </select>
-              {!col.isNum && <p className="mt-1 text-xs text-[var(--color-ink-soft)]">Only for numeric columns</p>}
+              {!col.isNum && <p className="mt-1 text-sm text-[var(--color-ink-soft)]">Only for numeric columns</p>}
             </div>
           </div>
         ))}
@@ -93,7 +93,7 @@ export default function ColumnSettingsPanel({ rows, hasHeader, align, best, onAl
                     <option value="max">Highest</option>
                     <option value="min">Lowest</option>
                   </select>
-                  {!col.isNum && <span className="block mt-1 text-xs text-[var(--color-ink-soft)]">Only for numeric columns</span>}
+                  {!col.isNum && <span className="block mt-1 text-sm text-[var(--color-ink-soft)]">Only for numeric columns</span>}
                 </td>
               </tr>
             ))}

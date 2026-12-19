@@ -41,7 +41,7 @@ export default function VenueCard({ name, url, desc }) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-blue)] hover:underline"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-blue)] hover:underline"
           >
             <span>Open site</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -49,7 +49,7 @@ export default function VenueCard({ name, url, desc }) {
         ) : (
           <Link
             to={url}
-            className="min-h-[44px] inline-flex items-center text-xs font-medium text-[var(--color-blue)] hover:underline"
+            className="min-h-[44px] inline-flex items-center text-sm font-medium text-[var(--color-blue)] hover:underline"
           >
             Open
           </Link>
