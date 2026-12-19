@@ -59,15 +59,15 @@ export default function DeadlineRow({
             </span>
           )}
 
-          <span className={`px-2 py-0.5 rounded-[4px] text-xs font-medium shrink-0 ${chipClass}`}>
+          <span className={`px-2 py-0.5 rounded-[4px] text-sm font-medium shrink-0 ${chipClass}`}>
             {daysLabel}
           </span>
         </div>
 
-        <div className="text-xs text-[var(--color-ink-soft)]">{formattedDate}</div>
+        <div className="text-sm text-[var(--color-ink-soft)]">{formattedDate}</div>
 
         {entry.note && (
-          <p className="text-xs text-[var(--color-ink-soft)] break-words leading-relaxed">
+          <p className="text-sm text-[var(--color-ink-soft)] break-words leading-relaxed">
             {entry.note}
           </p>
         )}
@@ -79,39 +79,39 @@ export default function DeadlineRow({
             <button
               type="button"
               onClick={() => onEdit(entry)}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
             >
               Edit
             </button>
             <button
               type="button"
               onClick={() => setConfirmingRemove(true)}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer"
             >
               Remove
             </button>
             <button
               type="button"
               onClick={() => onDownloadIcs(entry)}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-blue)] hover:border-[var(--color-blue)] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-blue)] hover:border-[var(--color-blue)] cursor-pointer"
             >
               Add to calendar
             </button>
           </>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[var(--color-ink)]">Remove?</span>
+            <span className="text-sm font-medium text-[var(--color-ink)]">Remove?</span>
             <button
               type="button"
               onClick={() => onRemove(entry.id)}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium bg-[var(--color-coral-tint)] text-[var(--color-coral-ink)] hover:opacity-90 cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium bg-[var(--color-coral-tint)] text-[var(--color-coral-ink)] hover:opacity-90 cursor-pointer"
             >
               Yes
             </button>
             <button
               type="button"
               onClick={() => setConfirmingRemove(false)}
-              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] cursor-pointer"
             >
               No
             </button>

@@ -14,7 +14,7 @@ export default function Button({
 
   const variants = {
     primary:
-      'bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white border border-transparent shadow-none',
+      'bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white border border-transparent',
     secondary:
       'bg-white hover:bg-[#f5f4f0] text-[var(--color-ink)] border border-[var(--color-line)] hover:border-[#b8b5ad]',
     link:

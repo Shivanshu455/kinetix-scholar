@@ -39,7 +39,7 @@ export default function CsvOptionsPanel({ options, onChange, detectedDelimiter }
             <option value="plain">No lines (plain)</option>
           </select>
           {options.style === 'booktabs' && (
-            <p className="mt-1 text-xs text-[var(--color-ink-soft)]">Add \usepackage&#123;booktabs&#125; to your preamble.</p>
+            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">Add \usepackage&#123;booktabs&#125; to your preamble.</p>
           )}
         </div>
 
@@ -53,7 +53,7 @@ export default function CsvOptionsPanel({ options, onChange, detectedDelimiter }
             <option value="H">H</option>
           </select>
           {options.placement === 'H' && (
-            <p className="mt-1 text-xs text-[var(--color-ink-soft)]">H needs \usepackage&#123;float&#125;</p>
+            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">H needs \usepackage&#123;float&#125;</p>
           )}
         </div>
 
@@ -96,7 +96,7 @@ export default function CsvOptionsPanel({ options, onChange, detectedDelimiter }
           <label htmlFor="csv-label" className="block text-sm font-medium text-[var(--color-ink)] mb-1">Label</label>
           <input id="csv-label" type="text" value={options.label} onChange={(e) => set('label', e.target.value)} className={fieldClass} />
           {labelDiffers && (
-            <p className="mt-1 text-xs text-[var(--color-ink-soft)]">Sanitized label: {sanitizedLabel || '(empty)'}</p>
+            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">Sanitized label: {sanitizedLabel || '(empty)'}</p>
           )}
         </div>
       </div>
@@ -115,7 +115,7 @@ export default function CsvOptionsPanel({ options, onChange, detectedDelimiter }
             </div>
             <label htmlFor={`csv-chk-${item.key}`} className="cursor-pointer py-1">
               <span className="block text-sm text-[var(--color-ink)]">{item.label}</span>
-              {item.help && <span className="block text-xs text-[var(--color-ink-soft)]">{item.help}</span>}
+              {item.help && <span className="block text-sm text-[var(--color-ink-soft)]">{item.help}</span>}
             </label>
           </div>
         ))}

@@ -83,4 +83,60 @@ export const IEEE_INDIA = [
   officialUrl: 'https://www.spert.in/',
   checkedOn: null, // set to today's date only after you have verified it
 },
+  {
+    id: 'icerect-2027',
+    name: 'ICERECT 2027',
+    city: 'Mandya',
+    state: 'Karnataka',
+    startDate: '2027-04-16',
+    endDate: '2027-04-17',
+    deadline: '2026-12-31',
+    recordNumber: null,
+    sponsorship: null,
+    mode: null,
+    officialUrl: 'https://icerect.in/',
+    checkedOn: null
+  },
+  {
+    id: 'iccaai-2027',
+    name: 'ICCAAI 2027 (International Conference on Computer Applications and Artificial Intelligence)',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    startDate: '2027-07-16',
+    endDate: '2027-07-17',
+    deadline: '2027-01-10',
+    recordNumber: null,
+    sponsorship: null,
+    mode: 'Hybrid',
+    officialUrl: 'https://icetes.com/',
+    checkedOn: null
+  },
+  {
+    id: 'coep-con-2027',
+    name: 'IEEE COEP CON 2027 (IEEE International Conference on Cutting-Edge Innovations, Research Advancements, and Sustainable Solutions in Multidisciplinary Engineering)',
+    city: 'Pune',
+    state: 'Maharashtra',
+    startDate: '2027-06-04',
+    endDate: '2027-06-06',
+    deadline: '2027-03-31',
+    recordNumber: null,
+    sponsorship: null,
+    mode: null,
+    officialUrl: 'https://ieeecoepcon.coeptech.ac.in/',
+    checkedOn: null
+  },
+  {
+    id: 'icatiece-2027',
+    name: 'ICATIECE 2027',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    startDate: '2027-08-19',
+    endDate: '2027-08-20',
+    deadline: '2027-05-15',
+    recordNumber: '72885',
+    sponsorship: 'Technical co-sponsorship (IEEE Bangalore Section and IEEE CIS Chapter)',
+    mode: null,
+    officialUrl: 'https://icatiece.in/',
+    checkedOn: null
+  }
 ]

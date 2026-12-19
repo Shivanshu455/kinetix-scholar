@@ -1,24 +1,15 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "redirects": [
     {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
+      "source": "/research-lab-pico-builder",
+      "destination": "/utilities",
+      "permanent": true
     },
     {
-      "source": "/robots.txt",
-      "destination": "/robots.txt"
-    },
-    {
-      "source": "/llms.txt",
-      "destination": "/llms.txt"
-    },
-    {
-      "source": "/og-image.png",
-      "destination": "/og-image.png"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/research-lifecycle-workflow",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

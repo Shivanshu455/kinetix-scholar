@@ -68,7 +68,7 @@ export const ANCHOR_TOOLS_PART1 = [
     name: 'Google Scholar',
     category: 'Literature Discovery',
     url: 'https://scholar.google.com',
-    desc: 'Comprehensive global index of scholarly articles, theses, books, abstracts, and legal opinions.',
+    desc: 'Search engine for scholarly articles, theses, books, abstracts and legal opinions.',
     stage: '02. Literature Search',
     baseScore: 9910,
     pricing: 'free'
@@ -78,7 +78,7 @@ export const ANCHOR_TOOLS_PART1 = [
     name: 'OpenAlex',
     category: 'Literature Discovery',
     url: 'https://openalex.org',
-    desc: '100% open-source catalog of 250M+ global scholarly works, authors, institutions, and concepts with free API.',
+    desc: 'Open catalog of scholarly works, authors, institutions and concepts, with a free API.',
     stage: '02. Literature Search',
     baseScore: 9540,
     pricing: 'free'

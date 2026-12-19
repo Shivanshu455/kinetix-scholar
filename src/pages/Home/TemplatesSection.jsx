@@ -45,7 +45,7 @@ export default function TemplatesSection() {
               <div key={tpl.id} className="py-4 space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   {chip && (
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${chip.classes}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-sm font-medium ${chip.classes}`}>
                       {chip.name}
                     </span>
                   )}
@@ -53,7 +53,7 @@ export default function TemplatesSection() {
                     {tpl.name}
                   </span>
                 </div>
-                <div className="text-xs text-[var(--color-ink-soft)]">
+                <div className="text-sm text-[var(--color-ink-soft)]">
                   {tpl.formatBadge}
                 </div>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -62,7 +62,7 @@ export default function TemplatesSection() {
                       href={tpl.overleafUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-xs font-medium inline-flex items-center transition-colors"
+                      className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-sm font-medium inline-flex items-center transition-colors"
                     >
                       Overleaf
                     </a>
@@ -72,7 +72,7 @@ export default function TemplatesSection() {
                       href={tpl.officialDownloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-xs font-medium inline-flex items-center transition-colors"
+                      className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-sm font-medium inline-flex items-center transition-colors"
                     >
                       Official download
                     </a>
@@ -87,7 +87,7 @@ export default function TemplatesSection() {
         <div className="hidden sm:block border-t border-[var(--color-line)]">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--color-line)] text-xs font-semibold text-[var(--color-ink-soft)]">
+              <tr className="border-b border-[var(--color-line)] text-sm font-semibold text-[var(--color-ink-soft)]">
                 <th scope="col" className="py-3 pr-4 font-semibold">Name</th>
                 <th scope="col" className="py-3 px-4 font-semibold w-44">Format</th>
                 <th scope="col" className="py-3 pl-4 font-semibold">Links</th>
@@ -101,14 +101,14 @@ export default function TemplatesSection() {
                     <td className="py-2 pr-4 font-medium text-[var(--color-ink)]">
                       <div className="flex items-center gap-2">
                         {chip && (
-                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium shrink-0 ${chip.classes}`}>
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-sm font-medium shrink-0 ${chip.classes}`}>
                             {chip.name}
                           </span>
                         )}
                         <span>{tpl.name}</span>
                       </div>
                     </td>
-                    <td className="py-2 px-4 text-xs text-[var(--color-ink-soft)] w-44">
+                    <td className="py-2 px-4 text-sm text-[var(--color-ink-soft)] w-44">
                       {tpl.formatBadge}
                     </td>
                     <td className="py-2 pl-4">
@@ -118,7 +118,7 @@ export default function TemplatesSection() {
                             href={tpl.overleafUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-xs font-medium inline-flex items-center transition-colors shrink-0"
+                            className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-sm font-medium inline-flex items-center transition-colors shrink-0"
                           >
                             Overleaf
                           </a>
@@ -128,7 +128,7 @@ export default function TemplatesSection() {
                             href={tpl.officialDownloadUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-xs font-medium inline-flex items-center transition-colors shrink-0"
+                            className="min-h-[44px] px-3 py-1.5 rounded-[6px] border border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-blue-tint)] text-sm font-medium inline-flex items-center transition-colors shrink-0"
                           >
                             Official download
                           </a>

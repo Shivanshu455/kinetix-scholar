@@ -28,7 +28,7 @@ export default function Saved() {
             <button
               type="button"
               onClick={() => navigate('/ai-research-tools')}
-              className="px-4 py-2.5 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white cursor-pointer min-h-[44px]"
+              className="px-4 py-2.5 rounded-[6px] text-sm font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white cursor-pointer min-h-[44px]"
             >
               Browse all {ALL_TOOLS.length} tools
             </button>
@@ -42,11 +42,11 @@ export default function Saved() {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[var(--color-ink-soft)]">{tool.category}</span>
+                    <span className="text-sm text-[var(--color-ink-soft)]">{tool.category}</span>
                     <button
                       type="button"
                       onClick={() => toggleSave(tool.id)}
-                      className="text-xs text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:underline cursor-pointer min-h-[44px] inline-flex items-center"
+                      className="text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:underline cursor-pointer min-h-[44px] inline-flex items-center"
                     >
                       Remove from saved
                     </button>
@@ -58,7 +58,7 @@ export default function Saved() {
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white inline-flex items-center justify-center gap-1.5 min-h-[44px]"
+                  className="px-3.5 py-2 rounded-[6px] text-sm font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white inline-flex items-center justify-center gap-1.5 min-h-[44px]"
                 >
                   <span>Open tool</span>
                   <ExternalLink className="w-3.5 h-3.5" />

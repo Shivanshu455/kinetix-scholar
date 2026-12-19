@@ -10,7 +10,7 @@ export default function Tag({
   const Component = onClick ? 'button' : 'span';
 
   const baseStyle =
-    'inline-flex items-center px-2.5 py-0.5 rounded-[4px] text-xs font-normal border transition-colors duration-150';
+    'inline-flex items-center px-2.5 py-0.5 rounded-[4px] text-sm font-normal border transition-colors duration-150';
   const stateStyle = active
     ? 'bg-[#1f4e9c] text-white border-[#1f4e9c] font-medium'
     : 'bg-white text-[#5c5c5c] border-[#e4e2dc]';

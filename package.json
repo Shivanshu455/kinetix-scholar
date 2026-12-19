@@ -6,11 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/generate-routes.mjs",
     "preview": "vite preview",
     "test:bibtex": "node scripts/test-bibtex.mjs",
     "test:csvlatex": "node scripts/test-csvlatex.mjs",
     "test:textstats": "node scripts/test-textstats.mjs",
-    "check-conferences": "node scripts/check-conferences.mjs"
+    "check-conferences": "node scripts/check-conferences.mjs",
+    "check-routes": "node scripts/check-routes.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.1",

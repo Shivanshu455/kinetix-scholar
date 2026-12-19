@@ -15,7 +15,7 @@ export default function WordStatsPanel({ counts }) {
             key={item.id}
             className="rounded-[6px] border border-[var(--color-line)] bg-[var(--color-surface)] px-3.5 py-3 min-w-0"
           >
-            <dt className="text-xs font-medium text-[var(--color-ink-soft)]">{item.label}</dt>
+            <dt className="text-sm font-medium text-[var(--color-ink-soft)]">{item.label}</dt>
             <dd className="mt-1 text-2xl font-semibold text-[var(--color-ink)] tabular-nums">
               {item.value.toLocaleString()}
             </dd>

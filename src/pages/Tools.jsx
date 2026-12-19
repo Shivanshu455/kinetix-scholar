@@ -170,7 +170,7 @@ export default function Tools() {
           className="w-full min-h-[44px] px-3.5 py-2 text-sm text-[#1a1a1a] bg-white border border-[#e4e2dc] rounded-[6px] focus:outline-none focus:border-[#1f4e9c] transition-colors"
         />
 
-        <div className="flex items-center justify-between gap-4 flex-wrap text-xs text-[#5c5c5c]">
+        <div className="flex items-center justify-between gap-4 flex-wrap text-sm text-[#5c5c5c]">
           <div className="flex items-center gap-3">
             <span>
               {hasFilters
@@ -189,7 +189,7 @@ export default function Tools() {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="price-filter" className="text-xs text-[#5c5c5c] shrink-0">
+            <label htmlFor="price-filter" className="text-sm text-[#5c5c5c] shrink-0">
               Price:
             </label>
             <select
@@ -197,7 +197,7 @@ export default function Tools() {
               value={selectedPrice}
               onChange={(e) => handlePriceChange(e.target.value)}
               aria-label="Filter by price"
-              className="min-h-[44px] px-3 py-1.5 text-xs text-[#1a1a1a] bg-white border border-[#e4e2dc] rounded-[6px] focus:outline-none focus:border-[#1f4e9c] cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 text-sm text-[#1a1a1a] bg-white border border-[#e4e2dc] rounded-[6px] focus:outline-none focus:border-[#1f4e9c] cursor-pointer"
             >
               <option value="All prices">All prices</option>
               <option value="Free">Free</option>
@@ -208,15 +208,14 @@ export default function Tools() {
           </div>
         </div>
 
-        <p className="text-xs text-[var(--color-ink-soft)]">
+        <p className="text-sm text-[var(--color-ink-soft)]">
           Found a broken link or a missing tool?{' '}
           <EmailLink subject="Kinetix Scholar: tool correction or suggestion">Email us</EmailLink>.
         </p>
       </div>
 
-      {/* 5. Category Chips: Desktop wraps, Mobile scrolls with right fade */}
-      <div className="relative">
-        <div className="flex md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible pb-2 scrollbar-none">
+      {/* 5. Category Chips: Desktop wraps, Mobile scrolls horizontally */}
+      <div className="flex md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible pb-2 pr-8 md:pr-0 scrollbar-none">
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.name;
             return (
@@ -224,7 +223,7 @@ export default function Tools() {
                 key={cat.name}
                 type="button"
                 onClick={() => handleCategoryChange(cat.name)}
-                className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-colors duration-150 cursor-pointer min-h-[44px] shrink-0 border ${
+                className={`px-3 py-1.5 rounded-[6px] text-sm font-medium transition-colors duration-150 cursor-pointer min-h-[44px] shrink-0 border ${
                   active
                     ? 'bg-[var(--color-blue)] text-white border-[var(--color-blue)]'
                     : 'bg-white text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] border-[var(--color-line)] hover:border-[#b8b5ad]'
@@ -238,13 +237,11 @@ export default function Tools() {
             <button
               type="button"
               onClick={handleClearFilters}
-              className="text-xs text-[#1f4e9c] hover:underline cursor-pointer min-h-[44px] inline-flex items-center px-2 shrink-0 whitespace-nowrap"
+              className="text-sm text-[#1f4e9c] hover:underline cursor-pointer min-h-[44px] inline-flex items-center px-2 shrink-0 whitespace-nowrap"
             >
               Clear filters
             </button>
           )}
-        </div>
-        <div className="pointer-events-none absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-[#fafaf7] to-transparent md:hidden" />
       </div>
 
       {/* 7. Default View (Grouped by Category) vs 8. Filtered View (Flat List) */}
@@ -306,7 +303,7 @@ export default function Tools() {
           <button
             type="button"
             onClick={handleClearFilters}
-            className="px-4 py-2 rounded-[6px] text-xs font-medium bg-[#1f4e9c] hover:bg-[#173b78] text-white cursor-pointer min-h-[44px]"
+            className="px-4 py-2 rounded-[6px] text-sm font-medium bg-[#1f4e9c] hover:bg-[#173b78] text-white cursor-pointer min-h-[44px]"
           >
             Clear filters
           </button>

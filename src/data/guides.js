@@ -56,4 +56,53 @@ export const GUIDES = [
     ],
     closingNote: 'This guide helps you check a conference. It does not rate its quality. Confirm every detail with IEEE and with the organizer.',
   },
+  {
+    slug: 'how-to-paraphrase-quote-and-cite',
+    title: 'How to paraphrase, quote and cite',
+    description: "Six steps for using sources honestly, so your ideas and other people's words stay clearly separate.",
+    updated: '7 December 2026',
+    intro: "Plagiarism means using someone else's words or ideas without credit. Changing a few words does not fix it. These steps help you use sources honestly.",
+    steps: [
+      {
+        heading: 'Decide whether to quote or paraphrase',
+        body: 'Quote when the exact wording matters, such as a definition or a precise result. Paraphrase when you only need the idea. Summarise when you only need the main point. Most of your writing should be your own explanation, with sources supporting it.',
+      },
+      {
+        heading: 'Read, then look away',
+        body: 'Read the passage until you understand it. Then close the source and write the idea from memory. Copying sentence by sentence while you look at the source usually keeps the original wording and structure.',
+      },
+      {
+        heading: 'Compare with the source',
+        body: 'Check that your meaning matches the source. Look for phrases that survived from the original. Swapping synonyms into the same sentence structure is not a paraphrase.',
+      },
+      {
+        heading: 'Use quotation marks for exact words',
+        body: "If you keep the author's exact words, put them in quotation marks and keep the quote short. Cite it.",
+      },
+      {
+        heading: 'Cite every time',
+        body: 'A paraphrase still needs a citation, because the idea belongs to the source. Follow the citation style your venue asks for.',
+      },
+      {
+        heading: 'Keep your notes',
+        body: 'While you read, write down where each idea came from. This is much easier than finding sources again later.',
+      },
+      {
+        heading: 'If you use AI to help',
+        body: [
+          "Treat the output as a draft. Check every fact and reference against the original source, keep your own citations, and follow your venue's rules on AI. Many venues ask you to disclose AI use. See our ",
+          {
+            label: 'AI-use policy',
+            to: '/ai-use-policy',
+          },
+          '.',
+        ],
+      },
+      {
+        heading: 'Check your own draft',
+        body: 'If your university gives you a similarity checker, run your draft through it before you submit. Fix what it finds by quoting, citing or rewriting in your own words. Do not try to hide copied text.',
+      },
+    ],
+    closingNote: "Similarity scores are only a guide. Your supervisor and your university's rules decide what counts. If you are unsure, ask your supervisor.",
+  },
 ];

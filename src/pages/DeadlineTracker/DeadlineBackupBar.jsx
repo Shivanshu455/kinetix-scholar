@@ -55,7 +55,7 @@ export default function DeadlineBackupBar({
               type="button"
               disabled={upcomingDeadlines.length === 0}
               onClick={() => downloadAllDeadlinesIcs(upcomingDeadlines)}
-              className="min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="min-h-[44px] px-4 py-2 rounded-[6px] text-sm font-medium bg-[var(--color-blue)] hover:bg-[var(--color-blue-hover)] text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Download all as calendar file
             </button>
@@ -64,13 +64,13 @@ export default function DeadlineBackupBar({
               type="button"
               disabled={deadlines.length === 0}
               onClick={handleBackupDownload}
-              className="min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="min-h-[44px] px-4 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Back up my deadlines
             </button>
           </div>
 
-          <p className="text-xs text-[var(--color-ink-soft)] leading-relaxed">
+          <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">
             Open the downloaded file with your calendar app, or use your calendar's Import option.
           </p>
         </div>
@@ -78,7 +78,7 @@ export default function DeadlineBackupBar({
         <div className="pt-3 border-t border-[var(--color-line)] space-y-2">
           <label
             htmlFor="restore-backup-input"
-            className="block text-xs font-medium text-[var(--color-ink)]"
+            className="block text-sm font-medium text-[var(--color-ink)]"
           >
             Restore from a backup
           </label>
@@ -95,16 +95,16 @@ export default function DeadlineBackupBar({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="min-h-[44px] px-4 py-2 rounded-[6px] text-xs font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] focus-visible:outline-2 focus-visible:outline-[var(--color-blue)] cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-[6px] text-sm font-medium border border-[var(--color-line)] bg-white text-[var(--color-ink)] hover:border-[#b8b5ad] focus-visible:outline-2 focus-visible:outline-[var(--color-blue)] cursor-pointer"
             >
               Choose backup file
             </button>
-            <span className="text-xs text-[var(--color-ink-soft)] break-all">
+            <span className="text-sm text-[var(--color-ink-soft)] break-all">
               {chosenFileName || 'No file chosen'}
             </span>
           </div>
           {restoreStatus && (
-            <p className="text-xs text-[var(--color-ink)]" aria-live="polite">
+            <p className="text-sm text-[var(--color-ink)]" aria-live="polite">
               {restoreStatus}
             </p>
           )}

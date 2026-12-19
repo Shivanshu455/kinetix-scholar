@@ -12,7 +12,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-[#1f3560] bg-[var(--color-navy)] py-8 text-xs text-[var(--color-navy-soft)]">
+    <footer className="border-t border-[#1f3560] bg-[var(--color-navy)] py-8 text-sm text-[var(--color-navy-soft)]">
       <div className="max-w-[1100px] mx-auto px-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <p className="leading-relaxed">
           Free, no login. Always check the journal's current rules before you submit.
@@ -31,7 +31,7 @@ export default function Footer() {
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--color-navy-soft)] hover:text-white hover:underline transition-colors duration-150 py-1 focus-visible:outline-[var(--color-amber)]"
+            className="text-[var(--color-navy-soft)] hover:text-white hover:underline transition-colors duration-150 min-h-[44px] inline-flex items-center focus-visible:outline-[var(--color-amber)]"
           >
             GitHub
           </a>

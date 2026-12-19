@@ -27,7 +27,7 @@ export default function Templates() {
               key={cat}
               type="button"
               onClick={() => setSelectedTemplateCategory(cat)}
-              className={`px-3 py-1.5 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer min-h-[44px] ${
+              className={`px-3 py-1.5 rounded-[6px] text-sm font-medium border transition-colors cursor-pointer min-h-[44px] ${
                 selectedTemplateCategory === cat
                   ? 'bg-[var(--color-navy)] text-white border-[var(--color-navy)]'
                   : 'bg-white text-[var(--color-ink)] border-[var(--color-line)] hover:border-[#b8b5ad]'

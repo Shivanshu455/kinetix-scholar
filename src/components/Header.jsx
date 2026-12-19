@@ -20,7 +20,7 @@ export default function Header() {
         {/* Site Name */}
         <Link
           to="/"
-          className="font-serif text-lg sm:text-xl font-bold tracking-tight text-white hover:text-white transition-colors duration-150 shrink-0"
+          className="inline-flex items-center min-h-[44px] font-serif text-lg sm:text-xl font-bold tracking-tight text-white hover:text-white transition-colors duration-150 shrink-0"
           title="Kinetix Scholar home"
         >
           Kinetix Scholar

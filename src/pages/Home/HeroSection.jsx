@@ -54,7 +54,7 @@ export default function HeroSection() {
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[var(--color-navy-soft)]">
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-sm text-[var(--color-navy-soft)]">
             <span>Common searches:</span>
             <Link
               to="/ai-research-tools?q=literature+review"
@@ -78,7 +78,7 @@ export default function HeroSection() {
             </Link>
           </div>
 
-          <p className="text-xs text-[var(--color-navy-soft)] pt-1">
+          <p className="text-sm text-[var(--color-navy-soft)] pt-1">
             Free. No account. Every link goes to the official site.
           </p>
         </div>
